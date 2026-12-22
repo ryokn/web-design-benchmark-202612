@@ -3,10 +3,679 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>準備中</title>
-<link rel="icon" href="data:,">
+<title>Kairo（カイロ）— 開発チームのための自律型 AI ワークフロー＆リアルタイム設計エージェント基盤</title>
+<meta name="description" content="Kairo は、要件から設計・実装・レビュー・デプロイまでを自律エージェントがつなぐ、開発チームのための AI ワークフロー基盤です。">
+<meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff6a3d'/%3E%3Cpath d='M10 8v16M10 16h5l7-8M15 16l7 8' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('opus-5-5-theme');
+      var theme = saved === 'light' || saved === 'dark'
+        ? saved
+        : (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch (e) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+    document.documentElement.classList.add('js');
+  })();
+</script>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-<p>準備中</p>
+<a class="skip-link" href="#main">本文へスキップ</a>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<!-- ============ ナビゲーション ============ -->
+<header class="nav" id="top">
+  <div class="nav__inner container">
+    <a class="brand" href="#top" aria-label="Kairo トップへ">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="1" y="1" width="30" height="30" rx="9" class="brand__bg"/>
+        <path d="M10 8v16M10 16h5l7-8M15 16l7 8" class="brand__k"/>
+        <circle cx="22" cy="8" r="2.2" class="brand__dot"/>
+        <circle cx="22" cy="24" r="2.2" class="brand__dot"/>
+      </svg>
+      <span class="brand__name">Kairo</span>
+    </a>
+
+    <nav class="nav__links" aria-label="メインナビゲーション">
+      <a href="#features">機能</a>
+      <a href="#cases">導入事例</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="theme-toggle" type="button" aria-label="ライトテーマに切り替え" data-theme-toggle>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z"/></svg>
+      </button>
+      <a class="btn btn--primary btn--sm nav__cta" href="#waitlist" data-focus-waitlist>ウェイトリスト</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="メニューを開く">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu__inner container" aria-label="モバイルナビゲーション">
+      <a href="#features"><span class="mono">01</span>機能</a>
+      <a href="#cases"><span class="mono">02</span>導入事例</a>
+      <a href="#pricing"><span class="mono">03</span>料金</a>
+      <a href="#faq"><span class="mono">04</span>FAQ</a>
+      <a class="btn btn--primary btn--lg" href="#waitlist" data-focus-waitlist>ウェイトリストに登録</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ ヒーロー ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__glow" aria-hidden="true"></div>
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <p class="pill reveal">
+          <span class="pill__dot" aria-hidden="true"></span>
+          プライベートベータ 2027年春 開始予定
+        </p>
+        <h1 class="hero__title reveal" id="hero-title">
+          <span class="nb">チームの思考を、</span><br>
+          <span class="nb">動き続ける<em class="hero__em">回路</em>に。</span>
+        </h1>
+        <p class="hero__lead reveal">
+          Kairo は、要件の読み解きから設計・実装・レビュー・デプロイまでを自律エージェントがつなぐ開発基盤です。人が決めるべきことに集中し、それ以外は回路が回し続けます。
+        </p>
+        <div class="hero__ctas reveal">
+          <a class="btn btn--primary btn--lg" href="#waitlist" data-focus-waitlist>
+            ウェイトリストに登録
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn--ghost btn--lg" href="#features">
+            <svg viewBox="0 0 20 20" aria-hidden="true" class="btn__play"><path d="M7 5.5v9l7.5-4.5Z"/></svg>
+            ミニデモを触る
+          </a>
+        </div>
+        <ul class="hero__meta reveal" aria-label="特徴">
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>SOC 2 Type II 準拠設計</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>セルフホスト対応</li>
+          <li><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>無料プランあり</li>
+        </ul>
+      </div>
+
+      <div class="hero__visual reveal" data-delay="2">
+        <div class="hero__canvas-wrap">
+          <canvas class="hero__canvas" id="hero-canvas" role="img" aria-label="Kairo のコアから要件・設計・実装・テスト・レビュー・デプロイの各エージェントへ信号が流れ続けるアニメーション。ポインターを近づけるとノードが反応し、クリックすると信号が一斉に送られます。"></canvas>
+          <div class="hero__hint mono" aria-hidden="true">クリック／タップで信号を送信</div>
+          <div class="agent-log" aria-hidden="true">
+            <div class="agent-log__head">
+              <span class="agent-log__dots"><i></i><i></i><i></i></span>
+              <span class="mono">kairo run · checkout-v2</span>
+              <span class="agent-log__live mono">LIVE</span>
+            </div>
+            <ol class="agent-log__body mono" id="agent-log"></ol>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ロゴ帯 + メトリクス ============ -->
+  <section class="trust" aria-labelledby="trust-title">
+    <div class="container">
+      <h2 class="trust__title" id="trust-title">先進的な開発チームが、すでに Kairo で回しています</h2>
+    </div>
+    <div class="marquee">
+      <ul class="marquee__track" aria-label="導入企業">
+        <li class="logo">
+          <svg viewBox="0 0 170 40" role="img" aria-label="Nimbus Labs">
+            <circle cx="14" cy="22" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <circle cx="25" cy="16" r="10" fill="currentColor"/>
+            <circle cx="35" cy="23" r="7" fill="none" stroke="currentColor" stroke-width="2.6"/>
+            <text x="52" y="27" font-size="17" font-weight="700" fill="currentColor" letter-spacing="-0.3">Nimbus Labs</text>
+          </svg>
+        </li>
+        <li class="logo">
+          <svg viewBox="0 0 150 40" role="img" aria-label="Hexaform">
+            <path d="M20 4l15 8.5v17L20 38 5 29.5v-17Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+            <path d="M20 13l7.5 4.3v8.4L20 30l-7.5-4.3v-8.4Z" fill="currentColor"/>
+            <text x="44" y="27" font-size="17" font-weight="800" fill="currentColor" letter-spacing="1.2">HEXAFORM</text>
+          </svg>
+        </li>
+        <li class="logo">
+          <svg viewBox="0 0 160 40" role="img" aria-label="つむぎ製作所">
+            <path d="M5 28c6-16 14-16 18 0s12 16 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
+            <path d="M5 14c6 16 14 16 18 0s12-16 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".45"/>
+            <text x="50" y="27" font-size="17" font-weight="700" fill="currentColor" letter-spacing="1">つむぎ製作所</text>
+          </svg>
+        </li>
+        <li class="logo">
+          <svg viewBox="0 0 150 40" role="img" aria-label="Orbit Nine">
+            <circle cx="20" cy="20" r="6.5" fill="currentColor"/>
+            <ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-28 20 20)"/>
+            <circle cx="34" cy="12" r="2.6" fill="currentColor"/>
+            <text x="46" y="27" font-size="17" font-weight="600" fill="currentColor" font-style="italic">Orbit Nine</text>
+          </svg>
+        </li>
+        <li class="logo">
+          <svg viewBox="0 0 160 40" role="img" aria-label="Lumenware">
+            <path d="M6 30a14 14 0 0 1 28 0Z" fill="currentColor"/>
+            <path d="M20 6v5M8.5 11l3.2 3.6M31.5 11l-3.2 3.6M2 22h4M34 22h4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+            <text x="46" y="27" font-size="17" font-weight="300" fill="currentColor" letter-spacing="0.6">lumen<tspan font-weight="800">ware</tspan></text>
+          </svg>
+        </li>
+        <li class="logo">
+          <svg viewBox="0 0 150 40" role="img" aria-label="Fieldnote">
+            <rect x="5" y="22" width="6" height="12" rx="1.5" fill="currentColor"/>
+            <rect x="14" y="14" width="6" height="20" rx="1.5" fill="currentColor" opacity=".7"/>
+            <rect x="23" y="6" width="6" height="28" rx="1.5" fill="currentColor" opacity=".45"/>
+            <text x="38" y="27" font-size="17" font-weight="700" fill="currentColor" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" letter-spacing="-0.5">fieldnote</text>
+          </svg>
+        </li>
+      </ul>
+    </div>
+
+    <div class="container">
+      <dl class="metrics">
+        <div class="metric reveal">
+          <dt>リードタイム短縮</dt>
+          <dd><span class="metric__num" data-count="63" data-prefix="−" data-suffix="%">−63%</span></dd>
+          <p class="metric__note">要件確定から本番反映まで（導入 3 か月後の中央値）</p>
+        </div>
+        <div class="metric reveal" data-delay="1">
+          <dt>週あたりの自律実行タスク</dt>
+          <dd><span class="metric__num" data-count="12400" data-suffix="+">12,400+</span></dd>
+          <p class="metric__note">ベータ参加 48 チームの合計</p>
+        </div>
+        <div class="metric reveal" data-delay="2">
+          <dt>設計レビューの速さ</dt>
+          <dd><span class="metric__num" data-count="4.1" data-decimals="1" data-suffix="×">4.1×</span></dd>
+          <p class="metric__note">リアルタイム設計エージェント併用時</p>
+        </div>
+        <div class="metric reveal" data-delay="3">
+          <dt>エージェント基盤の稼働率</dt>
+          <dd><span class="metric__num" data-count="99.98" data-decimals="2" data-suffix="%">99.98%</span></dd>
+          <p class="metric__note">直近 12 か月の実績</p>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============ 機能紹介 ============ -->
+  <section class="section features" id="features" aria-labelledby="features-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono reveal"><span>01</span> 機能</p>
+        <h2 class="section-title reveal" id="features-title"><span class="nb">ひとつの基盤で、</span><span class="nb">開発の流れ全体を自律化。</span></h2>
+        <p class="section-lead reveal">4 つのエージェント機能は、同じコンテキストを共有して連携します。タブを切り替えて、それぞれのミニデモを触ってみてください。</p>
+      </header>
+
+      <div class="tabs reveal">
+        <div class="tabs__list" role="tablist" aria-label="Kairo の機能">
+          <button class="tab" role="tab" id="tab-flow" aria-controls="panel-flow" aria-selected="true">
+            <span class="tab__num mono">A</span>
+            <span class="tab__text"><strong>自律ワークフロー</strong><small>Issue から本番まで</small></span>
+          </button>
+          <button class="tab" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" tabindex="-1">
+            <span class="tab__num mono">B</span>
+            <span class="tab__text"><strong>リアルタイム設計</strong><small>人と AI が同じ画面で</small></span>
+          </button>
+          <button class="tab" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">
+            <span class="tab__num mono">C</span>
+            <span class="tab__text"><strong>AI コードレビュー</strong><small>根拠つきの指摘と修正</small></span>
+          </button>
+          <button class="tab" role="tab" id="tab-observe" aria-controls="panel-observe" aria-selected="false" tabindex="-1">
+            <span class="tab__num mono">D</span>
+            <span class="tab__text"><strong>可観測性</strong><small>エージェントの全行動を可視化</small></span>
+          </button>
+        </div>
+
+        <!-- A: Workflow -->
+        <div class="tab-panel" role="tabpanel" id="panel-flow" aria-labelledby="tab-flow" tabindex="0">
+          <div class="panel-copy">
+            <h3>Issue を書けば、あとは回路が回る。</h3>
+            <p>Kairo は Issue を読み解いてタスクに分解し、実装・テスト・プレビュー環境の構築までを自律的に進めます。判断が必要な分岐点では、必ずチームに確認を求めます。</p>
+            <ul class="checklist">
+              <li>リポジトリ全体を理解したうえでのタスク分解</li>
+              <li>承認ゲートを任意の段階に設定可能</li>
+              <li>失敗時は原因を特定し、自動でリトライ</li>
+            </ul>
+          </div>
+          <div class="demo demo--flow" aria-live="polite">
+            <div class="demo__bar">
+              <span class="mono demo__file">issue #318 · 決済画面に分割払いを追加</span>
+              <button class="btn btn--primary btn--sm" type="button" id="flow-run">
+                <svg viewBox="0 0 20 20" aria-hidden="true" class="btn__play"><path d="M7 5.5v9l7.5-4.5Z"/></svg>
+                <span>ワークフローを実行</span>
+              </button>
+            </div>
+            <ol class="flow" id="flow-steps">
+              <li data-time="0.8s"><span class="flow__icon"></span><span class="flow__label">Issue を解析し、受け入れ条件を抽出</span><span class="flow__time mono"></span></li>
+              <li data-time="1.4s"><span class="flow__icon"></span><span class="flow__label">影響範囲を特定（12 ファイル / 3 サービス）</span><span class="flow__time mono"></span></li>
+              <li data-time="2.1s"><span class="flow__icon"></span><span class="flow__label">実装とユニットテストを生成</span><span class="flow__time mono"></span></li>
+              <li data-time="1.2s" data-gate="true"><span class="flow__icon"></span><span class="flow__label">承認ゲート：決済ロジックの変更をリードが確認</span><span class="flow__time mono"></span></li>
+              <li data-time="0.9s"><span class="flow__icon"></span><span class="flow__label">プレビュー環境にデプロイ</span><span class="flow__time mono"></span></li>
+            </ol>
+            <div class="flow__progress" aria-hidden="true"><span id="flow-bar"></span></div>
+            <p class="flow__result mono" id="flow-result">待機中 — 「ワークフローを実行」を押してください</p>
+          </div>
+        </div>
+
+        <!-- B: Realtime design -->
+        <div class="tab-panel" role="tabpanel" id="panel-design" aria-labelledby="tab-design" tabindex="0" hidden>
+          <div class="panel-copy">
+            <h3>話しながら、画面が組み上がる。</h3>
+            <p>設計エージェントはデザインシステムとコードベースを理解し、チームとの会話から画面構成をリアルタイムに提案します。生成されるのは絵ではなく、そのまま実装に使えるコンポーネント構成です。</p>
+            <div class="chips" role="group" aria-label="生成する画面を選ぶ">
+              <button class="chip is-active" type="button" data-layout="dashboard" aria-pressed="true">ダッシュボード</button>
+              <button class="chip" type="button" data-layout="settings" aria-pressed="false">設定画面</button>
+              <button class="chip" type="button" data-layout="onboarding" aria-pressed="false">オンボーディング</button>
+            </div>
+          </div>
+          <div class="demo demo--design">
+            <div class="demo__bar">
+              <span class="mono demo__file" id="design-prompt">「売上と稼働状況が一目でわかるダッシュボード」</span>
+              <span class="presence" aria-hidden="true"><i style="--c: var(--accent)">K</i><i style="--c: var(--accent-3)">A</i><i style="--c: var(--accent-2)">S</i></span>
+            </div>
+            <div class="wire" id="wire" aria-label="生成された画面構成のプレビュー" role="img">
+              <div class="wire__block" data-i="0"><span></span></div>
+              <div class="wire__block" data-i="1"><span></span></div>
+              <div class="wire__block" data-i="2"><span></span></div>
+              <div class="wire__block" data-i="3"><span></span></div>
+              <div class="wire__block" data-i="4"><span></span></div>
+              <div class="wire__block" data-i="5"><span></span></div>
+              <div class="cursor cursor--ai" id="cursor-ai" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5l11 6-4.6 1.3L6.6 13Z"/></svg><span>Kairo</span></div>
+              <div class="cursor cursor--human" id="cursor-human" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2 1.5l11 6-4.6 1.3L6.6 13Z"/></svg><span>Aoi</span></div>
+            </div>
+            <p class="demo__foot mono" id="design-status" aria-live="polite">6 コンポーネント · デザイントークン適用済み</p>
+          </div>
+        </div>
+
+        <!-- C: Code review -->
+        <div class="tab-panel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" tabindex="0" hidden>
+          <div class="panel-copy">
+            <h3>指摘には、必ず根拠と修正案を。</h3>
+            <p>レビューエージェントは差分だけでなく、呼び出し元や過去の障害記録まで遡って確認します。指摘には根拠となるコードと修正案が添えられ、ワンクリックで適用できます。</p>
+            <ul class="checklist">
+              <li>チーム独自の規約を学習して指摘</li>
+              <li>セキュリティと性能の回帰を事前に検出</li>
+              <li>人のレビュアーへ要点を 3 行で要約</li>
+            </ul>
+          </div>
+          <div class="demo demo--review">
+            <div class="demo__bar">
+              <span class="mono demo__file">src/billing/installments.ts</span>
+              <button class="btn btn--primary btn--sm" type="button" id="review-run"><span>レビューを依頼</span></button>
+            </div>
+            <pre class="code mono" aria-label="差分コード"><code><span class="ln">41</span> <span class="tok-k">export function</span> <span class="tok-f">splitAmount</span>(total: <span class="tok-t">number</span>, n: <span class="tok-t">number</span>) {
+<span class="ln">42</span>   <span class="tok-k">const</span> unit = total / n;
+<span class="code__line" id="review-line"><span class="ln">43</span> <span class="diff">-</span>  <span class="tok-k">return</span> Array(n).fill(unit);
+</span><span class="code__line code__line--fix" id="review-fix" hidden><span class="ln">43</span> <span class="diff">+</span>  <span class="tok-k">const</span> base = Math.floor(total / n);
+<span class="ln">44</span> <span class="diff">+</span>  <span class="tok-k">return</span> Array.from({ length: n }, (_, i) =&gt;
+<span class="ln">45</span> <span class="diff">+</span>    i === <span class="tok-n">0</span> ? total - base * (n - <span class="tok-n">1</span>) : base);
+</span><span class="ln" id="review-last">44</span> }</code></pre>
+            <div class="review-comment" id="review-comment" hidden>
+              <div class="review-comment__head">
+                <span class="avatar avatar--ai" aria-hidden="true">K</span>
+                <strong>Kairo Review</strong>
+                <span class="tag tag--warn">金額の誤差</span>
+              </div>
+              <p>円単位の金額を割り切れない回数で分割すると小数が生じ、請求合計が元の金額と一致しません（例: 10,000 円 ÷ 3）。過去の障害 <span class="mono">INC-2291</span> と同じパターンです。端数は初回に寄せる実装を提案します。</p>
+              <button class="btn btn--ghost btn--sm" type="button" id="review-apply">修正を適用</button>
+            </div>
+            <p class="demo__foot mono" id="review-status" aria-live="polite">差分 1 ファイル · レビュー待ち</p>
+          </div>
+        </div>
+
+        <!-- D: Observability -->
+        <div class="tab-panel" role="tabpanel" id="panel-observe" aria-labelledby="tab-observe" tabindex="0" hidden>
+          <div class="panel-copy">
+            <h3>何を考え、何をしたか。すべて見える。</h3>
+            <p>エージェントの推論・ツール呼び出し・変更内容は、すべてトレースとして記録されます。コストや成功率をリアルタイムで監視し、異常があれば即座に停止できます。</p>
+            <ul class="checklist">
+              <li>実行ごとの判断ログと差分を完全保存</li>
+              <li>予算上限とキルスイッチを標準装備</li>
+              <li>OpenTelemetry 互換でエクスポート</li>
+            </ul>
+          </div>
+          <div class="demo demo--observe">
+            <div class="demo__bar">
+              <span class="mono demo__file">agents / throughput · 直近 60 秒</span>
+              <span class="live-dot mono">LIVE</span>
+            </div>
+            <div class="stats">
+              <div><span class="stats__k">実行中</span><span class="stats__v mono" id="obs-running">24</span></div>
+              <div><span class="stats__k">成功率</span><span class="stats__v mono" id="obs-success">98.7%</span></div>
+              <div><span class="stats__k">p95 応答</span><span class="stats__v mono" id="obs-p95">1.84s</span></div>
+            </div>
+            <svg class="chart" id="obs-chart" viewBox="0 0 400 150" preserveAspectRatio="none" role="img" aria-label="エージェントのスループットの推移を示す折れ線グラフ">
+              <defs>
+                <linearGradient id="obs-grad" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0" stop-color="currentColor" stop-opacity=".32"/>
+                  <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <g class="chart__grid">
+                <line x1="0" x2="400" y1="37.5" y2="37.5"/><line x1="0" x2="400" y1="75" y2="75"/><line x1="0" x2="400" y1="112.5" y2="112.5"/>
+              </g>
+              <path class="chart__area" id="obs-area" d=""/>
+              <path class="chart__line" id="obs-line" d=""/>
+              <circle class="chart__head" id="obs-head" r="4" cx="0" cy="0"/>
+            </svg>
+            <div class="trace mono" id="obs-trace" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 導入事例 ============ -->
+  <section class="section cases" id="cases" aria-labelledby="cases-title">
+    <div class="container">
+      <header class="section-head">
+        <p class="eyebrow mono reveal"><span>02</span> 導入事例</p>
+        <h2 class="section-title reveal" id="cases-title"><span class="nb">「速くなった」より、</span><span class="nb">「迷わなくなった」。</span></h2>
+      </header>
+
+      <div class="cases__grid">
+        <article class="case case--feature reveal">
+          <div class="case__company">
+            <svg viewBox="0 0 40 40" aria-hidden="true" class="case__logo"><path d="M20 4l15 8.5v17L20 38 5 29.5v-17Z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="M20 13l7.5 4.3v8.4L20 30l-7.5-4.3v-8.4Z" fill="currentColor"/></svg>
+            <span>HEXAFORM · 製造業向け SaaS · エンジニア 140 名</span>
+          </div>
+          <blockquote>
+            <p>以前は仕様の解釈違いで手戻りが週に何度も起きていました。Kairo が受け入れ条件を先に言語化してくれるので、議論の出発点がそろう。リリース頻度は 3 倍になり、障害は半分以下になりました。</p>
+          </blockquote>
+          <div class="case__foot">
+            <div class="person">
+              <span class="avatar" style="--c1:#ff6a3d;--c2:#ffb648" aria-hidden="true">遠</span>
+              <div><strong>遠藤 さくら</strong><small>VP of Engineering</small></div>
+            </div>
+            <dl class="case__stats">
+              <div><dt>リリース頻度</dt><dd class="mono">3.0×</dd></div>
+              <div><dt>本番障害</dt><dd class="mono">−54%</dd></div>
+            </dl>
+          </div>
+        </article>
+
+        <article class="case reveal" data-delay="1">
+          <div class="case__company">
+            <svg viewBox="0 0 40 40" aria-hidden="true" class="case__logo"><circle cx="20" cy="20" r="6.5" fill="currentColor"/><ellipse cx="20" cy="20" rx="17" ry="7" fill="none" stroke="currentColor" stroke-width="2.2" transform="rotate(-28 20 20)"/></svg>
+            <span>Orbit Nine · モビリティ</span>
+          </div>
+          <blockquote>
+            <p>デザイナーと PM とエージェントが同じキャンバスで議論できるのが大きい。設計レビューが「承認の場」から「一緒に作る場」に変わりました。</p>
+          </blockquote>
+          <div class="person">
+            <span class="avatar" style="--c1:#7d8cff;--c2:#5ee0c0" aria-hidden="true">Ka</span>
+            <div><strong>Kenji Arai</strong><small>Head of Product Design</small></div>
+          </div>
+        </article>
+
+        <article class="case reveal" data-delay="2">
+          <div class="case__company">
+            <svg viewBox="0 0 40 40" aria-hidden="true" class="case__logo"><path d="M5 28c6-16 14-16 18 0s12 16 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/><path d="M5 14c6 16 14 16 18 0s12-16 18 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" opacity=".45"/></svg>
+            <span>つむぎ製作所 · EC プラットフォーム</span>
+          </div>
+          <blockquote>
+            <p>深夜のアラート対応を、まずエージェントが一次切り分けしてくれる。オンコールの負担が目に見えて減り、チームの離職もなくなりました。</p>
+          </blockquote>
+          <div class="person">
+            <span class="avatar" style="--c1:#2fc89a;--c2:#c8f06a" aria-hidden="true">宮</span>
+            <div><strong>宮本 千尋</strong><small>SRE リード</small></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 料金 ============ -->
+  <section class="section pricing" id="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <header class="section-head section-head--center">
+        <p class="eyebrow mono reveal"><span>03</span> 料金</p>
+        <h2 class="section-title reveal" id="pricing-title">チームの規模に合わせて、すぐに始める。</h2>
+        <p class="section-lead reveal">すべてのプランで 14 日間、Pro の全機能をお試しいただけます。価格は税抜・1 ユーザーあたりの表示です。</p>
+
+        <div class="billing reveal" role="group" aria-label="請求サイクル">
+          <span class="billing__label" id="label-monthly">月額</span>
+          <button class="switch" type="button" role="switch" aria-checked="false" aria-labelledby="label-yearly" id="billing-switch">
+            <span class="switch__thumb"></span>
+          </button>
+          <span class="billing__label" id="label-yearly">年額</span>
+          <span class="billing__save" id="billing-save">最大 25% お得</span>
+        </div>
+      </header>
+
+      <div class="plans">
+        <article class="plan reveal">
+          <h3 class="plan__name">Free</h3>
+          <p class="plan__desc">個人や小さなチームで、Kairo の回路を体験する。</p>
+          <div class="plan__price">
+            <span class="plan__amount mono" data-monthly="0" data-yearly="0">¥0</span>
+            <span class="plan__unit">/ 月</span>
+          </div>
+          <p class="plan__billing" data-billing-note data-free="true">ずっと無料</p>
+          <a class="btn btn--ghost btn--block" href="#waitlist" data-focus-waitlist data-plan="Free">無料で始める</a>
+          <ul class="plan__features">
+            <li>最大 3 ユーザー</li>
+            <li>月 100 回のエージェント実行</li>
+            <li>自律ワークフロー（基本テンプレート）</li>
+            <li>コミュニティサポート</li>
+          </ul>
+        </article>
+
+        <article class="plan plan--pro reveal" data-delay="1">
+          <span class="plan__badge mono">いちばん人気</span>
+          <h3 class="plan__name">Pro</h3>
+          <p class="plan__desc">成長するプロダクトチームの、すべての開発フローに。</p>
+          <div class="plan__price">
+            <span class="plan__amount mono" data-monthly="3200" data-yearly="2560">¥3,200</span>
+            <span class="plan__unit">/ ユーザー・月</span>
+            <span class="plan__off mono" data-discount="20" hidden>−20%</span>
+          </div>
+          <p class="plan__billing" data-billing-note>月ごとの請求</p>
+          <a class="btn btn--primary btn--block" href="#waitlist" data-focus-waitlist data-plan="Pro">Pro で始める</a>
+          <ul class="plan__features">
+            <li>ユーザー数無制限</li>
+            <li>月 5,000 回のエージェント実行</li>
+            <li>リアルタイム設計・AI コードレビュー</li>
+            <li>承認ゲートとカスタムワークフロー</li>
+            <li>可観測性ダッシュボード（30 日保持）</li>
+          </ul>
+        </article>
+
+        <article class="plan reveal" data-delay="2">
+          <h3 class="plan__name">Enterprise</h3>
+          <p class="plan__desc">大規模組織のガバナンスとセキュリティ要件に。</p>
+          <div class="plan__price">
+            <span class="plan__amount mono" data-monthly="8000" data-yearly="6000">¥8,000</span>
+            <span class="plan__unit">/ ユーザー・月</span>
+            <span class="plan__off mono" data-discount="25" hidden>−25%</span>
+          </div>
+          <p class="plan__billing" data-billing-note>月ごとの請求 · 20 ユーザーから</p>
+          <a class="btn btn--ghost btn--block" href="#waitlist" data-focus-waitlist data-plan="Enterprise">導入を相談する</a>
+          <ul class="plan__features">
+            <li>Pro のすべての機能</li>
+            <li>エージェント実行数無制限</li>
+            <li>セルフホスト／専用リージョン</li>
+            <li>SSO・SCIM・監査ログ（無期限保持）</li>
+            <li>専任のサクセスチームと SLA 99.95%</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section faq" id="faq" aria-labelledby="faq-title">
+    <div class="container faq__grid">
+      <header class="section-head">
+        <p class="eyebrow mono reveal"><span>04</span> FAQ</p>
+        <h2 class="section-title reveal" id="faq-title">よくあるご質問</h2>
+        <p class="section-lead reveal">ここにない質問は、ウェイトリスト登録後にお送りするメールへ返信してください。担当者が 2 営業日以内にお答えします。</p>
+      </header>
+
+      <div class="accordion reveal">
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-1" id="faq-1-btn">エージェントが勝手に本番へデプロイすることはありませんか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-1" role="region" aria-labelledby="faq-1-btn"><div class="acc__inner"><p>ありません。初期設定では、本番環境への反映には必ず人の承認が必要です。承認ゲートはワークフローの任意の段階に追加でき、変更の影響範囲に応じて承認者を自動で割り当てることもできます。</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-2" id="faq-2-btn">ソースコードは AI の学習に使われますか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-2" role="region" aria-labelledby="faq-2-btn"><div class="acc__inner"><p>使われません。お客様のコードやデータをモデルの学習に利用することは一切なく、契約上も明記しています。Enterprise プランではセルフホスト構成を選べるため、コードを社外に出さずに運用できます。</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-3" id="faq-3-btn">どのリポジトリや開発ツールと連携できますか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-3" role="region" aria-labelledby="faq-3-btn"><div class="acc__inner"><p>主要な Git ホスティング、Issue トラッカー、CI/CD、チャットツール、監視基盤と連携できます。独自ツールとは Webhook と公開 API で接続でき、社内 CLI をエージェントのツールとして登録することも可能です。</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-4" id="faq-4-btn">「エージェント実行」は何を 1 回と数えますか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-4" role="region" aria-labelledby="faq-4-btn"><div class="acc__inner"><p>1 つのワークフローを最初のステップから完了（または停止）まで実行したものを 1 回と数えます。途中の自動リトライやレビューコメントの生成は、回数に含まれません。</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-5" id="faq-5-btn">月額と年額はあとから切り替えられますか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-5" role="region" aria-labelledby="faq-5-btn"><div class="acc__inner"><p>いつでも切り替えられます。月額から年額へ切り替えた場合は、残りの期間分を日割りで差し引いて請求します。年額から月額への切り替えは、次回の更新日から反映されます。</p></div></div>
+        </div>
+        <div class="acc">
+          <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="faq-6" id="faq-6-btn">ウェイトリストに登録すると何が届きますか？<span class="acc__icon" aria-hidden="true"></span></button></h3>
+          <div class="acc__panel" id="faq-6" role="region" aria-labelledby="faq-6-btn"><div class="acc__inner"><p>プライベートベータの招待メールと、開発状況をまとめた月 1 回のレターをお送りします。ベータ参加チームには、正式リリース後 6 か月間 Pro プランを 50% オフでご提供します。</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 最終 CTA ============ -->
+  <section class="section final" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="container">
+      <div class="final__card">
+        <svg class="final__circuit" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 80h140l40 40h120l30-30h270"/>
+          <path d="M0 300h90l50-50h160l40 40h260"/>
+          <path d="M420 0v60l40 40v300"/>
+          <path d="M200 400v-80l-30-30V160"/>
+          <circle cx="140" cy="80" r="4"/><circle cx="330" cy="90" r="4"/><circle cx="460" cy="100" r="4"/><circle cx="300" cy="250" r="4"/><circle cx="170" cy="160" r="4"/>
+        </svg>
+
+        <div class="final__copy">
+          <p class="eyebrow mono"><span>05</span> ウェイトリスト</p>
+          <h2 class="final__title" id="waitlist-title"><span class="nb">次の開発サイクルを、</span><span class="nb">回路に任せよう。</span></h2>
+          <p class="final__lead">プライベートベータは 2027 年春に開始予定です。先着 500 チームには、正式リリース後 6 か月間 Pro プランを 50% オフでご提供します。</p>
+          <div class="final__count">
+            <span class="final__avatars" aria-hidden="true"><i style="--c1:#ff6a3d;--c2:#ffb648"></i><i style="--c1:#7d8cff;--c2:#5ee0c0"></i><i style="--c1:#2fc89a;--c2:#c8f06a"></i></span>
+            <span><strong class="mono" id="waitlist-count">1,283</strong> チームが登録済み</span>
+          </div>
+        </div>
+
+        <div class="final__form-wrap">
+          <form class="form" id="waitlist-form" novalidate>
+            <div class="field">
+              <label for="wl-email">仕事用メールアドレス <span class="req">必須</span></label>
+              <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@company.co.jp" required aria-describedby="wl-email-err">
+              <p class="field__err" id="wl-email-err" aria-live="polite"></p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="wl-name">お名前 <span class="req">必須</span></label>
+                <input id="wl-name" name="name" type="text" autocomplete="name" placeholder="山田 太郎" required aria-describedby="wl-name-err">
+                <p class="field__err" id="wl-name-err" aria-live="polite"></p>
+              </div>
+              <div class="field">
+                <label for="wl-size">チーム規模 <span class="req">必須</span></label>
+                <div class="select">
+                  <select id="wl-size" name="size" required aria-describedby="wl-size-err">
+                    <option value="">選択してください</option>
+                    <option>1〜10 名</option>
+                    <option>11〜50 名</option>
+                    <option>51〜200 名</option>
+                    <option>201 名以上</option>
+                  </select>
+                </div>
+                <p class="field__err" id="wl-size-err" aria-live="polite"></p>
+              </div>
+            </div>
+            <div class="field">
+              <label for="wl-plan">関心のあるプラン</label>
+              <div class="seg" role="radiogroup" aria-label="関心のあるプラン" id="wl-plan">
+                <label><input type="radio" name="plan" value="Free"><span>Free</span></label>
+                <label><input type="radio" name="plan" value="Pro" checked><span>Pro</span></label>
+                <label><input type="radio" name="plan" value="Enterprise"><span>Enterprise</span></label>
+              </div>
+            </div>
+            <div class="field field--check">
+              <label class="check">
+                <input type="checkbox" id="wl-agree" name="agree" required aria-describedby="wl-agree-err">
+                <span class="check__box" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7"/></svg></span>
+                <span>プライバシーポリシーに同意し、Kairo からのお知らせを受け取る</span>
+              </label>
+              <p class="field__err" id="wl-agree-err" aria-live="polite"></p>
+            </div>
+            <button class="btn btn--primary btn--lg btn--block form__submit" type="submit">
+              <span class="form__submit-text">ウェイトリストに登録する</span>
+              <span class="spinner" aria-hidden="true"></span>
+            </button>
+            <p class="form__note">送信はデモです。入力内容が外部に送られることはありません。</p>
+          </form>
+
+          <div class="success" id="waitlist-success" hidden tabindex="-1">
+            <canvas class="success__burst" id="success-burst" aria-hidden="true"></canvas>
+            <svg class="success__check" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="28"/>
+              <path d="M20 33l8 8 16-17"/>
+            </svg>
+            <h3 class="success__title">登録が完了しました</h3>
+            <p class="success__text"><span id="success-name">あなた</span>さん、ようこそ。あなたのチームは <strong class="mono" id="success-rank">#1,284</strong> 番目です。招待の準備ができしだい、<span class="mono" id="success-email"></span> にお知らせします。</p>
+            <button class="btn btn--ghost btn--sm" type="button" id="waitlist-reset">別のアドレスで登録する</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ フッター ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="Kairo トップへ">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <rect x="1" y="1" width="30" height="30" rx="9" class="brand__bg"/>
+            <path d="M10 8v16M10 16h5l7-8M15 16l7 8" class="brand__k"/>
+            <circle cx="22" cy="8" r="2.2" class="brand__dot"/>
+            <circle cx="22" cy="24" r="2.2" class="brand__dot"/>
+          </svg>
+          <span class="brand__name">Kairo</span>
+        </a>
+        <p>開発チームのための、自律型 AI ワークフロー＆リアルタイム設計エージェント基盤。</p>
+        <p class="footer__status mono"><span class="pill__dot" aria-hidden="true"></span>すべてのシステムは正常に稼働中</p>
+      </div>
+      <nav class="footer__cols" aria-label="フッターナビゲーション">
+        <div>
+          <h4>プロダクト</h4>
+          <ul><li><a href="#features">機能</a></li><li><a href="#pricing">料金</a></li><li><a href="#cases">導入事例</a></li><li><a href="#faq">FAQ</a></li></ul>
+        </div>
+        <div>
+          <h4>リソース</h4>
+          <ul><li><a href="#top">ドキュメント</a></li><li><a href="#top">API リファレンス</a></li><li><a href="#top">変更履歴</a></li><li><a href="#top">ステータス</a></li></ul>
+        </div>
+        <div>
+          <h4>会社</h4>
+          <ul><li><a href="#top">私たちについて</a></li><li><a href="#top">採用情報</a></li><li><a href="#top">セキュリティ</a></li><li><a href="#top">お問い合わせ</a></li></ul>
+        </div>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Kairo, Inc. — Kairo は架空のプロダクトです。掲載している企業・人物・数値はすべて架空のものです。</p>
+      <ul><li><a href="#top">利用規約</a></li><li><a href="#top">プライバシーポリシー</a></li><li><a href="#top" class="to-top">ページ上部へ ↑</a></li></ul>
+    </div>
+  </div>
+  <div class="footer__word" aria-hidden="true">KAIRO</div>
+</footer>
+
+<script src="./app.js" defer></script>
 </body>
 </html>
