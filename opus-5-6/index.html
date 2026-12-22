@@ -3,10 +3,392 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>準備中</title>
-<link rel="icon" href="data:,">
+<title>Kairo（カイロ）| 設計を動かすと、開発が動きだす。</title>
+<meta name="description" content="Kairo は、開発チームのための自律型 AI ワークフロー＆リアルタイム設計エージェント基盤です。設計図を書き換えると、実装・テスト・レビューが必要なところだけ走り直します。">
+<meta name="theme-color" content="#00493A">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<script>
+(function () {
+  var root = document.documentElement, saved = null;
+  root.classList.add('js');
+  try { saved = localStorage.getItem('opus-5-6-theme'); } catch (e) {}
+  root.dataset.theme = saved === 'dark' || saved === 'light'
+    ? saved
+    : (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+})();
+</script>
+<link rel="stylesheet" href="css/style.css">
+<script defer src="js/board.js"></script>
+<script defer src="js/demos.js"></script>
+<script defer src="js/site.js"></script>
 </head>
 <body>
-<p>準備中</p>
+
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="mark" viewBox="0 0 32 32">
+    <path d="M9 3H23L29 9V23L23 29H9L3 23V9Z" fill="none" stroke="currentColor" stroke-width="3.4"/>
+    <rect x="11.5" y="11.5" width="9" height="9" fill="var(--live)"/>
+  </symbol>
+
+  <symbol id="logo-hokutei" viewBox="0 0 168 40">
+    <path d="M4 29a15 15 0 0 1 30 0" fill="none" stroke="currentColor" stroke-width="3.6"/>
+    <path d="M19 29 28 15" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
+    <circle cx="19" cy="29" r="3.6" fill="currentColor"/>
+    <text x="46" y="28.5" font-size="24" font-weight="700" textLength="116" fill="currentColor" class="lg-sans">北庭計測</text>
+  </symbol>
+  <symbol id="logo-minawa" viewBox="0 0 168 40">
+    <circle cx="13" cy="24" r="10" fill="currentColor"/>
+    <circle cx="28" cy="13" r="6" fill="none" stroke="currentColor" stroke-width="3"/>
+    <circle cx="30" cy="29" r="3.4" fill="currentColor"/>
+    <text x="45" y="28" font-size="23" textLength="118" fill="currentColor" class="lg-round">Minawa Pay</text>
+  </symbol>
+  <symbol id="logo-tsuzuri" viewBox="0 0 168 40">
+    <path d="M7 6v28M7 6h20v28H7" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M13 6v28" stroke="currentColor" stroke-width="2.4" stroke-dasharray="4.4 3.3"/>
+    <text x="40" y="29" font-size="25" textLength="122" fill="currentColor" class="lg-serif">綴屋書類店</text>
+  </symbol>
+  <symbol id="logo-yodaka" viewBox="0 0 168 40">
+    <path d="M2 12 20 20 38 12 24 30h-8Z" fill="currentColor"/>
+    <text x="48" y="28" font-size="23" textLength="114" fill="currentColor" class="lg-din">YODAKA AIR</text>
+  </symbol>
+  <symbol id="logo-tomarigi" viewBox="0 0 168 40">
+    <path d="M3 30h34M20 30v7" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    <path d="M9 26a7 7 0 0 1 14 0ZM25 26a4.5 4.5 0 0 1 9 0Z" fill="currentColor"/>
+    <text x="47" y="28.5" font-size="22" font-weight="700" textLength="112" fill="currentColor" class="lg-sans">とまり木</text>
+  </symbol>
+  <symbol id="logo-kasane" viewBox="0 0 168 40">
+    <path d="M20 4 37 13 20 22 3 13Z" fill="currentColor"/>
+    <path d="m3 20 17 9 17-9M3 27l17 9 17-9" fill="none" stroke="currentColor" stroke-width="2.6"/>
+    <text x="48" y="28" font-size="22" textLength="114" fill="currentColor" class="lg-din">kasane works</text>
+  </symbol>
+</svg>
+
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="nav" id="top">
+  <div class="nav-in">
+    <a class="brand" href="#top" aria-label="Kairo トップへ">
+      <svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span>Kairo</span>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="メイン">
+      <a href="#features">機能</a>
+      <a href="#cases">導入事例</a>
+      <a href="#pricing">料金</a>
+      <a href="#faq">質問</a>
+      <a class="btn btn-live nav-cta" href="#waitlist" data-join>先行登録</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" id="theme" type="button" aria-label="ダークテーマに切り替える">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <circle class="t-core" cx="12" cy="12" r="5.2"/>
+          <circle class="t-bite" cx="12" cy="12" r="5.2"/>
+          <path class="t-rays" d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3M4.8 4.8l2.1 2.1M17.1 17.1l2.1 2.1M19.2 4.8l-2.1 2.1M6.9 17.1l-2.1 2.1"/>
+        </svg>
+      </button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<svg class="mainline" id="mainline" aria-hidden="true" focusable="false">
+  <path class="ml-base"/><path class="ml-board"/><path class="ml-live"/><circle class="ml-tip" r="7"/>
+</svg>
+
+<main id="main">
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-copy">
+      <h1 id="hero-h"><span>設計を動かすと、</span><span>開発が動きだす。</span></h1>
+      <div class="hero-side">
+        <p>Kairo は、開発チームのための自律型 AI ワークフロー基盤です。設計図を書き換えると、エージェントが実装からテストまでを、必要なところだけ走らせ直します。</p>
+        <div class="hero-cta">
+          <a class="btn btn-live" href="#waitlist" data-join>先行登録する</a>
+          <a class="btn btn-line" href="#features">機能を触ってみる</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="board" id="board" role="group" aria-label="動かせる回路図。課題から本番までの工程がつながっています">
+        <div class="board-bar">
+          <p class="board-msg" id="board-msg" role="status">回路を準備しています</p>
+          <p class="board-hint">部品はドラッグでもタップでも動きます</p>
+        </div>
+        <div class="stage" id="stage">
+          <svg class="traces" id="traces" aria-hidden="true" focusable="false"></svg>
+          <noscript><p class="noscript">この回路図は JavaScript を有効にすると動きます。</p></noscript>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="proof" id="proof" aria-labelledby="proof-h">
+    <div class="wrap">
+      <p class="logos-cap">設計と実装を Kairo でつないでいるチーム</p>
+      <ul class="logos">
+        <li><svg role="img" aria-label="北庭計測"><use href="#logo-hokutei"/></svg></li>
+        <li><svg role="img" aria-label="Minawa Pay"><use href="#logo-minawa"/></svg></li>
+        <li><svg role="img" aria-label="綴屋書類店"><use href="#logo-tsuzuri"/></svg></li>
+        <li><svg role="img" aria-label="YODAKA AIR"><use href="#logo-yodaka"/></svg></li>
+        <li><svg role="img" aria-label="とまり木"><use href="#logo-tomarigi"/></svg></li>
+        <li><svg role="img" aria-label="kasane works"><use href="#logo-kasane"/></svg></li>
+      </ul>
+
+      <div class="lead-time">
+        <h2 id="proof-h"><span>着手から本番まで、</span><span>9.4日が3.6日に。</span></h2>
+        <div class="runs" id="runs">
+          <div class="run"><span class="run-k">導入前</span><span class="run-t" style="--w:100%"></span><span class="run-v"><b>9.4</b>日</span></div>
+          <div class="run is-live"><span class="run-k">導入後</span><span class="run-t" style="--w:38.3%"></span><span class="run-v"><b>3.6</b>日</span></div>
+        </div>
+      </div>
+
+      <dl class="metrics">
+        <div><dt>設計変更が差分になるまで</dt><dd><b>38</b>秒</dd></div>
+        <div><dt>1日に走る工程</dt><dd><b>120</b>万</dd></div>
+        <div><dt>やり直さずに済んだ工程</dt><dd><b>71</b>%</dd></div>
+        <div><dt>直近12か月の稼働率</dt><dd><b>99.98</b>%</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="features" id="features" aria-labelledby="features-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="features-h"><span>4つの機能を、</span><span>ここで動かせます。</span></h2>
+        <p>説明を読むより、触るほうが早いはずです。どのデモも、その場で計算しています。</p>
+      </div>
+
+      <div class="lab">
+        <div class="tabs" role="tablist" aria-label="機能">
+          <button role="tab" id="tab-sync" aria-controls="p-sync" aria-selected="true" type="button">設計の同期</button>
+          <button role="tab" id="tab-flow" aria-controls="p-flow" aria-selected="false" tabindex="-1" type="button">並列実行</button>
+          <button role="tab" id="tab-gate" aria-controls="p-gate" aria-selected="false" tabindex="-1" type="button">承認ゲート</button>
+          <button role="tab" id="tab-trace" aria-controls="p-trace" aria-selected="false" tabindex="-1" type="button">実行の記録</button>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-sync" aria-labelledby="tab-sync" tabindex="0">
+          <div class="panel-txt">
+            <h3>設計図を直すと、コードが付いてくる</h3>
+            <p>設計とコードは同じものの別の見え方です。項目を切り替えて、型と影響範囲が変わるのを見てください。</p>
+          </div>
+          <div class="sync">
+            <fieldset class="schema">
+              <legend>注文の設計</legend>
+              <label class="sw"><span>クーポンを使える</span><input type="checkbox" role="switch" data-f="coupon" checked></label>
+              <label class="sw"><span>届け先を複数にする</span><input type="checkbox" role="switch" data-f="ship"></label>
+              <label class="sw"><span>一部だけ返金できる</span><input type="checkbox" role="switch" data-f="refund"></label>
+            </fieldset>
+            <pre class="code" id="sync-code" aria-label="生成された型定義"></pre>
+          </div>
+          <p class="readout" id="sync-out" aria-live="polite"></p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-flow" aria-labelledby="tab-flow" tabindex="0" hidden>
+          <div class="panel-txt">
+            <h3>並べられる仕事は、同時に走る</h3>
+            <p>依存関係は設計図から読み取ります。エージェントの数を変えると割り当てを組み直します。黄色は、全体の長さを決めている工程です。</p>
+          </div>
+          <label class="slider"><span>エージェント <output id="flow-n">2</output> 体</span>
+            <input type="range" id="flow-range" min="1" max="4" value="2" step="1"></label>
+          <div class="gantt" id="gantt"></div>
+          <p class="readout" id="flow-out" aria-live="polite"></p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-gate" aria-labelledby="tab-gate" tabindex="0" hidden>
+          <div class="panel-txt">
+            <h3>止まる場所は、チームが決める</h3>
+            <p>影響の小さい変更は流し、大きい変更は人の前で止めます。任せる範囲を選んでください。</p>
+          </div>
+          <div class="seg" role="radiogroup" aria-label="任せる範囲">
+            <label><input type="radio" name="trust" value="1"><span>慎重</span></label>
+            <label><input type="radio" name="trust" value="3" checked><span>標準</span></label>
+            <label><input type="radio" name="trust" value="4"><span>おまかせ</span></label>
+          </div>
+          <ul class="gates" id="gates"></ul>
+          <p class="readout" id="gate-out" aria-live="polite"></p>
+        </div>
+
+        <div class="panel" role="tabpanel" id="p-trace" aria-labelledby="tab-trace" tabindex="0" hidden>
+          <div class="panel-txt">
+            <h3>判断の理由まで、さかのぼれる</h3>
+            <p>エージェントが何を見て、なぜそう決めたかを残します。好きな時点に戻って、別の道を試せます。</p>
+          </div>
+          <div class="trace">
+            <div class="rail" id="rail">
+              <svg id="trace-svg" aria-hidden="true" focusable="false"></svg>
+              <input type="range" id="trace-range" min="0" max="6" value="3" step="1" aria-label="さかのぼる時点">
+            </div>
+            <div class="event" aria-live="polite">
+              <p class="event-t" id="ev-t"></p>
+              <div><p class="event-h" id="ev-h"></p><p class="event-b" id="ev-b"></p></div>
+            </div>
+            <button class="btn btn-quiet" id="branch" type="button">この時点から分岐する</button>
+          </div>
+          <p class="readout" id="trace-out" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases" id="cases" aria-labelledby="cases-h">
+    <div class="wrap">
+      <h2 id="cases-h"><span>任せる範囲を決めたら、</span><span>速くなった。</span></h2>
+      <figure class="case case-main">
+        <blockquote>「仕様が変わった」と連絡を回す時間が、まるごと消えました。設計図を直して帰れば、翌朝には差分が届いています。</blockquote>
+        <figcaption>
+          <svg class="case-logo" aria-hidden="true"><use href="#logo-hokutei"/></svg>
+          <span>計測ソフト開発部 部長　相沢 みのり</span>
+        </figcaption>
+        <p class="case-n"><span>仕様変更の反映</span><span class="ba"><b>5</b>日<svg viewBox="0 0 40 12" width="40" height="12" aria-label="から"><path d="M0 6h36M31 1l5 5-5 5"/></svg><b>0.5</b>日</span></p>
+      </figure>
+      <div class="case-pair">
+        <figure class="case">
+          <p class="case-n"><span>承認なしで本番に出た変更</span><span class="ba"><b>0</b>件</span></p>
+          <blockquote>止めてほしいところで、必ず止まる。だから決済の開発でも任せられました。</blockquote>
+          <figcaption><svg class="case-logo" aria-hidden="true"><use href="#logo-minawa"/></svg><span>プラットフォーム責任者　神谷 透</span></figcaption>
+        </figure>
+        <figure class="case">
+          <p class="case-n"><span>1週間のリリース</span><span class="ba"><b>2</b>回<svg viewBox="0 0 40 12" width="40" height="12" aria-label="から"><path d="M0 6h36M31 1l5 5-5 5"/></svg><b>11</b>回</span></p>
+          <blockquote>4人のチームです。テストと移行の順番を考える仕事を手放したら、作るものの話ができるようになりました。</blockquote>
+          <figcaption><svg class="case-logo" aria-hidden="true"><use href="#logo-tomarigi"/></svg><span>共同創業者　野々村 律</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing" aria-labelledby="pricing-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="pricing-h"><span>3人までは、</span><span>ずっと無料。</span></h2>
+        <div class="price-ctl">
+          <div class="seg seg-bill" role="radiogroup" aria-label="支払い方法">
+            <label><input type="radio" name="bill" value="month" checked><span>月額</span></label>
+            <label><input type="radio" name="bill" value="year"><span>年額</span></label>
+          </div>
+          <p class="bill-note" id="bill-note" aria-live="polite">年額にすると最大25%割引</p>
+          <label class="slider"><span>チームの人数 <output id="seat-n">8</output> 人</span>
+            <input type="range" id="seat-range" min="1" max="50" value="8"></label>
+        </div>
+      </div>
+
+      <div class="plans">
+        <article class="plan" data-plan="free">
+          <h3>Free</h3>
+          <p class="plan-for">まず1本、つないでみる</p>
+          <p class="price"><span class="yen">¥</span><b data-price>0</b><span class="per">／人・月</span></p>
+          <p class="off" data-off></p>
+          <p class="total" data-total></p>
+          <a class="btn btn-quiet" href="#waitlist" data-join="free">Free で登録する</a>
+          <ul>
+            <li>設計図 3枚まで</li>
+            <li>同時に走るエージェント 1体</li>
+            <li>実行の記録 7日間</li>
+          </ul>
+        </article>
+        <article class="plan plan-pro" data-plan="pro">
+          <h3>Pro</h3>
+          <p class="plan-for">毎日リリースするチームに</p>
+          <p class="price"><span class="yen">¥</span><b data-price>2,900</b><span class="per">／人・月</span></p>
+          <p class="off" data-off></p>
+          <p class="total" data-total></p>
+          <a class="btn btn-live" href="#waitlist" data-join="pro">Pro で登録する</a>
+          <ul>
+            <li>設計図の枚数に制限なし</li>
+            <li>同時に走るエージェント 8体</li>
+            <li>承認ゲートを自由に設定</li>
+            <li>実行の記録 1年間と分岐</li>
+          </ul>
+        </article>
+        <article class="plan" data-plan="ent">
+          <h3>Enterprise</h3>
+          <p class="plan-for">監査と統制が必要な組織に</p>
+          <p class="price"><span class="yen">¥</span><b data-price>7,800</b><span class="per">／人・月</span></p>
+          <p class="off" data-off></p>
+          <p class="total" data-total></p>
+          <a class="btn btn-quiet" href="#waitlist" data-join="ent">Enterprise で登録する</a>
+          <ul>
+            <li>自社環境の中だけで実行</li>
+            <li>SSO と細かな権限管理</li>
+            <li>監査ログの書き出し</li>
+            <li>専任の導入担当</li>
+          </ul>
+        </article>
+      </div>
+      <p class="fine">価格は税抜です。</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq-grid">
+      <h2 id="faq-h"><span>導入の前に、</span><span>よくある質問</span></h2>
+      <div class="qa" id="qa">
+        <div class="q"><h3><button type="button" aria-expanded="true" aria-controls="a1" id="q1">いまあるリポジトリにも使えますか？<i></i></button></h3>
+          <div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>使えます。最初にコードを読み取り、いまの構成を設計図に起こします。読み取るだけなので、この段階でコードが変わることはありません。</p></div></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a2" id="q2">AI が勝手に本番へ出すことはありませんか？<i></i></button></h3>
+          <div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>ありません。どこまで自動で流すかはチームが決めます。データの削除を伴う変更は、どの設定でも必ず人の承認を待ちます。</p></div></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a3" id="q3">コードは AI の学習に使われますか？<i></i></button></h3>
+          <div class="a" id="a3" role="region" aria-labelledby="q3"><div><p>使いません。コードは実行のためだけに読み込み、終わると破棄します。Enterprise では、自社環境の外にコードを出さずに動かせます。</p></div></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a4" id="q4">エージェントが間違えたら、どうなりますか？<i></i></button></h3>
+          <div class="a" id="a4" role="region" aria-labelledby="q4"><div><p>テストに落ちると、設計まで戻って直します。それでも解けないときは止まり、試したことと理由を添えて人に渡します。記録をさかのぼり、途中からやり直すこともできます。</p></div></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a5" id="q5">設計図は専用の書き方を覚える必要がありますか？<i></i></button></h3>
+          <div class="a" id="a5" role="region" aria-labelledby="q5"><div><p>必要ありません。画面で部品をつなぐか、日本語で書けば図になります。中身はテキストなので、これまでどおり差分を見てレビューできます。</p></div></div></div>
+        <div class="q"><h3><button type="button" aria-expanded="false" aria-controls="a6" id="q6">途中でプランを変えられますか？<i></i></button></h3>
+          <div class="a" id="a6" role="region" aria-labelledby="q6"><div><p>いつでも変えられます。上げるときは残りの日数分だけを計算し、下げるときは次の更新日から切り替わります。</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="join" id="waitlist" aria-labelledby="join-h">
+    <div class="wrap join-grid">
+      <svg class="kanji" id="kanji" viewBox="-72 0 484 200" role="img" aria-label="回路">
+        <g class="k-sw"><circle cx="-60" cy="100" r="7"/><path class="k-lever" d="M-60 100H-6"/><circle cx="-2" cy="100" r="7"/><path d="M5 100H20"/></g>
+        <g id="kanji-base"></g><g id="kanji-live"></g>
+      </svg>
+      <div class="join-body">
+        <div id="join-ask">
+          <h2 id="join-h"><span>あとは、</span><span>つなぐだけ。</span></h2>
+          <p>先行登録すると、順番に招待をお送りします。</p>
+          <form id="form" novalidate>
+            <div class="field">
+              <label for="email">仕事用のメールアドレス</label>
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="name@example.com" aria-describedby="email-err" required>
+              <p class="err" id="email-err" role="alert"></p>
+            </div>
+            <div class="field">
+              <label for="plan">気になるプラン</label>
+              <div class="select"><select id="plan" name="plan" aria-describedby="plan-err" required>
+                <option value="">選んでください</option>
+                <option value="free">Free</option>
+                <option value="pro">Pro</option>
+                <option value="ent">Enterprise</option>
+              </select></div>
+              <p class="err" id="plan-err" role="alert"></p>
+            </div>
+            <button class="btn btn-live btn-big" id="submit" type="submit">先行登録する</button>
+            <p class="fine">このページはデモです。入力内容は送信も保存もされません。</p>
+          </form>
+        </div>
+        <div id="join-done" hidden>
+          <h2 tabindex="-1" id="done-h"><span>つながりました。</span></h2>
+          <p id="done-msg"></p>
+          <button class="btn btn-line" id="again" type="button">別のアドレスで登録する</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <a class="brand" href="#top"><svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span>Kairo</span></a>
+    <nav aria-label="フッター">
+      <a href="#features">機能</a><a href="#cases">導入事例</a><a href="#pricing">料金</a><a href="#faq">質問</a><a href="#waitlist" data-join>先行登録</a>
+    </nav>
+    <p>Kairo は架空のプロダクトです。掲載している企業、人物、数値もすべて架空のものです。</p>
+    <p>© 2026 Kairo</p>
+  </div>
+</footer>
 </body>
 </html>
