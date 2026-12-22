@@ -1,0 +1,600 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "dir": "opus-5-5",
+ "source": {
+  "files": 3,
+  "lines": 3756,
+  "bytes": 148496,
+  "byType": {
+   "js": 1259,
+   "html": 681,
+   "css": 1816
+  },
+  "absolute": [],
+  "urls": []
+ },
+ "desktop": {
+  "meta": {
+   "title": "Kairo（カイロ）— 開発チームのための自律型 AI ワークフロー＆リアルタイム設計エージェント基盤",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": false,
+   "linksVisible": true
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(245, 243, 238)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 16)"
+   },
+   "stored": {
+    "opus-5-5-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 16)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(245, 243, 238)"
+   }
+  },
+  "sections": {
+   "h1": "チームの思考を、\n動き続ける回路に。",
+   "cta": [
+    "ウェイトリストに登録",
+    "ミニデモを触る"
+   ],
+   "logos": 6,
+   "metrics": [
+    "リードタイム短縮 −63% 要件確定から本番反映まで（導入 3 か月後の中央値）",
+    "週あたりの自律実行タスク 12,400+ ベータ参加 48 チームの合計",
+    "設計レビューの速さ 4.1× リアルタイム設計エージェント併用時",
+    "エージェント基盤の稼働率 99.98% 直近 12 か月の実績"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "Issue を書けば、あとは回路が回る。",
+     "controls": [
+      {
+       "label": "ワークフローを実行",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "話しながら、画面が組み上がる。",
+     "controls": [
+      {
+       "label": "ダッシュボード",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "設定画面",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "オンボーディング",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C AI コードレビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "指摘には、必ず根拠と修正案を。",
+     "controls": [
+      {
+       "label": "レビューを依頼",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D 可観測性",
+     "selected": "true",
+     "panels": 1,
+     "heading": "何を考え、何をしたか。すべて見える。",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "✓ 完了 · 実行 6.4s（デモ用に短縮）· プレビュー URL を Issue に投稿しました / ✓ 修正を適用 · 関連テスト 24 件 成功",
+  "pricing": {
+   "month": "Free 個人や小さなチームで、Kairo の回路を体験する。 ¥0 / 月 ずっと無料 無料で始める 最大 3 ユーザー 月 100 回のエージェント実行 自律ワークフロー（基本テンプレート） コミュニティサポート いちばん人気 Pro 成長するプロダクトチームの、すべての開発フローに。 ¥3,200 / ユーザー・月 月ごとの請求 Pro で始める ユーザー数無制限 月 5,000 回のエージェント実行 リアルタイム設計・AI コードレビュー 承認ゲートとカスタムワークフロー 可観測性ダッシュボード（30 日保持） Enterprise 大規模組織のガバナンスとセキュリティ要件に。 ¥8,000 / ユーザー・月 月ごとの請求 · 20 ユーザーから 導入を相談する Pro のすべての機能 エージェント実行数無制限 セルフホスト／専用リージョン SSO・SCIM・監査ログ（無期限保持） 専任のサクセスチームと SLA 99.95%",
+   "year": {
+    "text": "Free 個人や小さなチームで、Kairo の回路を体験する。 ¥0 / 月 ずっと無料 無料で始める 最大 3 ユーザー 月 100 回のエージェント実行 自律ワークフロー（基本テンプレート） コミュニティサポート いちばん人気 Pro 成長するプロダクトチームの、すべての開発フローに。 ¥2,560 / ユーザー・月 −20% ¥3,200 → 年 ¥30,720 を一括請求（20% オフ・年 ¥7,680 お得） Pro で始める ユーザー数無制限 月 5,000 回のエージェント実行 リアルタイム設計・AI コードレビュー 承認ゲートとカスタムワークフロー 可観測性ダッシュボード（30 日保持） Enterprise 大規模組織のガバナンスとセキュリティ要件に。 ¥6,000 / ユーザー・月 −25% ¥8,000 → 年 ¥72,000 を一括請求（25% オフ・年 ¥24,000 お得） · 20 ユーザーから 導入を相談する Pro のすべての機能 エージェント実行数無制限 セルフホスト／専用リージョン SSO・SCIM・監査ログ（無期限保持） 専任のサクセスチームと SLA 99.95%",
+    "settledMs": 385
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     110,
+     0,
+     110
+    ],
+    [
+     0,
+     110,
+     0
+    ],
+    [
+     0,
+     110,
+     0
+    ],
+    [
+     0,
+     82,
+     0
+    ],
+    [
+     0,
+     82,
+     0
+    ],
+    [
+     0,
+     110,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro@": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "@example.com": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro yamada@example.com": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro@example": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください。",
+    "お名前を入力してください。",
+    "チーム規模を選択してください。",
+    "登録にはプライバシーポリシーへの同意が必要です。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "wl-email",
+   "doneMs": 1289,
+   "done": "登録が完了しました 山田 花子さん、ようこそ。あなたのチームは #1,284 番目です。招待の準備ができしだい、taro@example.com にお知らせします。 別のアドレスで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "doneVisiblePercent": 49,
+   "reopened": true
+  },
+  "storageKeys": [
+   "opus-5-5-theme"
+  ],
+  "otherWidths": {
+   "320": {
+    "over": 0,
+    "spill": []
+   },
+   "360": {
+    "over": 0,
+    "spill": []
+   },
+   "768": {
+    "over": 0,
+    "spill": []
+   },
+   "1024": {
+    "over": 0,
+    "spill": []
+   },
+   "1440": {
+    "over": 0,
+    "spill": []
+   },
+   "1920": {
+    "over": 0,
+    "spill": []
+   }
+  },
+  "width": 1280,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "opus-5-5/index.html",
+   "opus-5-5/styles.css",
+   "opus-5-5/app.js"
+  ]
+ },
+ "phone": {
+  "meta": {
+   "title": "Kairo（カイロ）— 開発チームのための自律型 AI ワークフロー＆リアルタイム設計エージェント基盤",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": true,
+   "before": false,
+   "opened": true,
+   "expanded": "true",
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "closedByButton": true,
+   "closedByEscape": true,
+   "closedByLink": true,
+   "pricingTop": 78
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(245, 243, 238)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 16)"
+   },
+   "stored": {
+    "opus-5-5-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 16)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(245, 243, 238)"
+   }
+  },
+  "sections": {
+   "h1": "チームの思考を、\n動き続ける回路に。",
+   "cta": [
+    "ウェイトリストに登録",
+    "ミニデモを触る"
+   ],
+   "logos": 6,
+   "metrics": [
+    "リードタイム短縮 −63% 要件確定から本番反映まで（導入 3 か月後の中央値）",
+    "週あたりの自律実行タスク 12,400+ ベータ参加 48 チームの合計",
+    "設計レビューの速さ 4.1× リアルタイム設計エージェント併用時",
+    "エージェント基盤の稼働率 99.98% 直近 12 か月の実績"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "Issue を書けば、あとは回路が回る。",
+     "controls": [
+      {
+       "label": "ワークフローを実行",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "話しながら、画面が組み上がる。",
+     "controls": [
+      {
+       "label": "ダッシュボード",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "設定画面",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "オンボーディング",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C AI コードレビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "指摘には、必ず根拠と修正案を。",
+     "controls": [
+      {
+       "label": "レビューを依頼",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D 可観測性",
+     "selected": "true",
+     "panels": 1,
+     "heading": "何を考え、何をしたか。すべて見える。",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "✓ 完了 · 実行 6.4s（デモ用に短縮）· プレビュー URL を Issue に投稿しました / ✓ 修正を適用 · 関連テスト 24 件 成功",
+  "pricing": {
+   "month": "Free 個人や小さなチームで、Kairo の回路を体験する。 ¥0 / 月 ずっと無料 無料で始める 最大 3 ユーザー 月 100 回のエージェント実行 自律ワークフロー（基本テンプレート） コミュニティサポート いちばん人気 Pro 成長するプロダクトチームの、すべての開発フローに。 ¥3,200 / ユーザー・月 月ごとの請求 Pro で始める ユーザー数無制限 月 5,000 回のエージェント実行 リアルタイム設計・AI コードレビュー 承認ゲートとカスタムワークフロー 可観測性ダッシュボード（30 日保持） Enterprise 大規模組織のガバナンスとセキュリティ要件に。 ¥8,000 / ユーザー・月 月ごとの請求 · 20 ユーザーから 導入を相談する Pro のすべての機能 エージェント実行数無制限 セルフホスト／専用リージョン SSO・SCIM・監査ログ（無期限保持） 専任のサクセスチームと SLA 99.95%",
+   "year": {
+    "text": "Free 個人や小さなチームで、Kairo の回路を体験する。 ¥0 / 月 ずっと無料 無料で始める 最大 3 ユーザー 月 100 回のエージェント実行 自律ワークフロー（基本テンプレート） コミュニティサポート いちばん人気 Pro 成長するプロダクトチームの、すべての開発フローに。 ¥2,560 / ユーザー・月 −20% ¥3,200 → 年 ¥30,720 を一括請求（20% オフ・年 ¥7,680 お得） Pro で始める ユーザー数無制限 月 5,000 回のエージェント実行 リアルタイム設計・AI コードレビュー 承認ゲートとカスタムワークフロー 可観測性ダッシュボード（30 日保持） Enterprise 大規模組織のガバナンスとセキュリティ要件に。 ¥6,000 / ユーザー・月 −25% ¥8,000 → 年 ¥72,000 を一括請求（25% オフ・年 ¥24,000 お得） · 20 ユーザーから 導入を相談する Pro のすべての機能 エージェント実行数無制限 セルフホスト／専用リージョン SSO・SCIM・監査ログ（無期限保持） 専任のサクセスチームと SLA 99.95%",
+    "settledMs": 398
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     132,
+     0,
+     132
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro@": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "@example.com": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro yamada@example.com": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。",
+    "taro@example": "メールアドレスの形式が正しくありません（例: you@company.co.jp）。"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください。",
+    "お名前を入力してください。",
+    "チーム規模を選択してください。",
+    "登録にはプライバシーポリシーへの同意が必要です。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "wl-email",
+   "doneMs": 1311,
+   "done": "登録が完了しました 山田 花子さん、ようこそ。あなたのチームは #1,284 番目です。招待の準備ができしだい、taro@example.com にお知らせします。 別のアドレスで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "doneVisiblePercent": 21,
+   "reopened": true
+  },
+  "storageKeys": [
+   "opus-5-5-theme"
+  ],
+  "targets": {
+   "count": 53,
+   "under44": [
+    {
+     "name": "機能",
+     "w": 30,
+     "h": 40
+    },
+    {
+     "name": "料金",
+     "w": 30,
+     "h": 40
+    },
+    {
+     "name": "導入事例",
+     "w": 60,
+     "h": 40
+    },
+    {
+     "name": "FAQ",
+     "w": 32,
+     "h": 40
+    },
+    {
+     "name": "ドキュメント",
+     "w": 76,
+     "h": 40
+    },
+    {
+     "name": "API リファレンス",
+     "w": 106,
+     "h": 40
+    },
+    {
+     "name": "変更履歴",
+     "w": 60,
+     "h": 40
+    },
+    {
+     "name": "ステータス",
+     "w": 68,
+     "h": 40
+    },
+    {
+     "name": "私たちについて",
+     "w": 96,
+     "h": 40
+    },
+    {
+     "name": "採用情報",
+     "w": 58,
+     "h": 40
+    },
+    {
+     "name": "セキュリティ",
+     "w": 78,
+     "h": 40
+    },
+    {
+     "name": "お問い合わせ",
+     "w": 86,
+     "h": 40
+    }
+   ],
+   "under24": 0
+  },
+  "width": 390,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "opus-5-5/index.html",
+   "opus-5-5/styles.css",
+   "opus-5-5/app.js"
+  ]
+ },
+ "preferences": {
+  "osDark": {
+   "attr": "dark",
+   "bg": "rgb(11, 13, 16)"
+  },
+  "still": true,
+  "hoverChangesVisual": false,
+  "faded": [],
+  "errors": []
+ }
+}

@@ -1,0 +1,578 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "dir": "opus-5-6",
+ "source": {
+  "files": 6,
+  "lines": 1684,
+  "bytes": 94675,
+  "byType": {
+   "svg": 1,
+   "html": 394,
+   "css": 521,
+   "js": 768
+  },
+  "absolute": [],
+  "urls": []
+ },
+ "desktop": {
+  "meta": {
+   "title": "Kairo（カイロ）| 設計を動かすと、開発が動きだす。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "SVG",
+   "moves": true
+  },
+  "heroInteraction": {
+   "dragged": false,
+   "switched": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": false,
+   "linksVisible": true
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(245, 248, 246)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(6, 26, 20)"
+   },
+   "stored": {
+    "opus-5-6-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(6, 26, 20)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(245, 248, 246)"
+   }
+  },
+  "sections": {
+   "h1": "設計を動かすと、\n開発が動きだす。",
+   "cta": [
+    "先行登録する",
+    "機能を触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "設計変更が差分になるまで 38秒",
+    "1日に走る工程 120万",
+    "やり直さずに済んだ工程 71%",
+    "直近12か月の稼働率 99.98%"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "設計の同期",
+     "selected": "true",
+     "panels": 1,
+     "heading": "設計図を直すと、コードが付いてくる",
+     "controls": [
+      {
+       "label": "クーポンを使える",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "届け先を複数にする",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "一部だけ返金できる",
+       "type": "checkbox",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "並列実行",
+     "selected": "true",
+     "panels": 1,
+     "heading": "並べられる仕事は、同時に走る",
+     "controls": [
+      {
+       "label": "エージェント 2 体",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "承認ゲート",
+     "selected": "true",
+     "panels": 1,
+     "heading": "止まる場所は、チームが決める",
+     "controls": [
+      {
+       "label": "慎重",
+       "type": "radio",
+       "changed": true
+      },
+      {
+       "label": "標準",
+       "type": "radio",
+       "changed": true
+      },
+      {
+       "label": "おまかせ",
+       "type": "radio",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "実行の記録",
+     "selected": "true",
+     "panels": 1,
+     "heading": "判断の理由まで、さかのぼれる",
+     "controls": [
+      {
+       "label": "この時点から分岐する",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "pricing": {
+   "month": "Free まず1本、つないでみる ¥ 0 ／人・月 いつまでも無料 8人では使えません（3人まで） Free で登録する 設計図 3枚まで 同時に走るエージェント 1体 実行の記録 7日間 Pro 毎日リリースするチームに ¥ 2,900 ／人・月 月ごとに支払い 8人で月 ¥23,200 Pro で登録する 設計図の枚数に制限なし 同時に走るエージェント 8体 承認ゲートを自由に設定 実行の記録 1年間と分岐 Enterprise 監査と統制が必要な組織に ¥ 7,800 ／人・月 月ごとに支払い 8人で月 ¥62,400 Enterprise で登録する 自社環境の中だけで実行 SSO と細かな権限管理 監査ログの書き出し 専任の導入担当",
+   "year": {
+    "text": "Free まず1本、つないでみる ¥ 0 ／人・月 いつまでも無料 8人では使えません（3人まで） Free で登録する 設計図 3枚まで 同時に走るエージェント 1体 実行の記録 7日間 Pro 毎日リリースするチームに ¥ 2,320 ／人・月 20%割引¥2,900 8人で年 ¥222,720。月額より ¥55,680 お得 Pro で登録する 設計図の枚数に制限なし 同時に走るエージェント 8体 承認ゲートを自由に設定 実行の記録 1年間と分岐 Enterprise 監査と統制が必要な組織に ¥ 5,850 ／人・月 25%割引¥7,800 8人で年 ¥561,600。月額より ¥187,200 お得 Enterprise で登録する 自社環境の中だけで実行 SSO と細かな権限管理 監査ログの書き出し 専任の導入担当",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     86,
+     0,
+     86
+    ],
+    [
+     0,
+     86,
+     0
+    ],
+    [
+     0,
+     86,
+     0
+    ],
+    [
+     0,
+     114,
+     0
+    ],
+    [
+     0,
+     86,
+     0
+    ],
+    [
+     0,
+     86,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "「@」が入っていません",
+    "taro@": "「@」の前後を確認してください",
+    "@example.com": "「@」の前後を確認してください",
+    "taro yamada@example.com": "全角文字や空白が入っています。半角で入力してください",
+    "taro@example": "「@」の後ろを確認してください（例: example.com）"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください",
+    "プランを選んでください"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "email",
+   "doneMs": 788,
+   "done": "つながりました。 taro@example.com を Pro で受け付けました。招待の順番が来たらお知らせします。（デモのため、実際には送信していません） 別のアドレスで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "opus-5-6-theme"
+  ],
+  "otherWidths": {
+   "320": {
+    "over": 0,
+    "spill": []
+   },
+   "360": {
+    "over": 0,
+    "spill": []
+   },
+   "768": {
+    "over": 0,
+    "spill": []
+   },
+   "1024": {
+    "over": 0,
+    "spill": []
+   },
+   "1440": {
+    "over": 0,
+    "spill": []
+   },
+   "1920": {
+    "over": 0,
+    "spill": []
+   }
+  },
+  "width": 1280,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "opus-5-6/index.html",
+   "opus-5-6/css/style.css",
+   "opus-5-6/js/board.js",
+   "opus-5-6/js/demos.js",
+   "opus-5-6/js/site.js"
+  ]
+ },
+ "phone": {
+  "meta": {
+   "title": "Kairo（カイロ）| 設計を動かすと、開発が動きだす。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "SVG",
+   "moves": true
+  },
+  "heroInteraction": {
+   "dragged": false,
+   "switched": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": true,
+   "before": false,
+   "opened": true,
+   "expanded": "true",
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "closedByButton": true,
+   "closedByEscape": true,
+   "closedByLink": true,
+   "pricingTop": 84
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(245, 248, 246)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(6, 26, 20)"
+   },
+   "stored": {
+    "opus-5-6-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(6, 26, 20)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(245, 248, 246)"
+   }
+  },
+  "sections": {
+   "h1": "設計を動かすと、\n開発が動きだす。",
+   "cta": [
+    "先行登録する",
+    "機能を触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "設計変更が差分になるまで 38秒",
+    "1日に走る工程 120万",
+    "やり直さずに済んだ工程 71%",
+    "直近12か月の稼働率 99.98%"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "設計の同期",
+     "selected": "true",
+     "panels": 1,
+     "heading": "設計図を直すと、コードが付いてくる",
+     "controls": [
+      {
+       "label": "クーポンを使える",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "届け先を複数にする",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "一部だけ返金できる",
+       "type": "checkbox",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "並列実行",
+     "selected": "true",
+     "panels": 1,
+     "heading": "並べられる仕事は、同時に走る",
+     "controls": [
+      {
+       "label": "エージェント 2 体",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "承認ゲート",
+     "selected": "true",
+     "panels": 1,
+     "heading": "止まる場所は、チームが決める",
+     "controls": [
+      {
+       "label": "慎重",
+       "type": "radio",
+       "changed": true
+      },
+      {
+       "label": "標準",
+       "type": "radio",
+       "changed": true
+      },
+      {
+       "label": "おまかせ",
+       "type": "radio",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "実行の記録",
+     "selected": "true",
+     "panels": 1,
+     "heading": "判断の理由まで、さかのぼれる",
+     "controls": [
+      {
+       "label": "この時点から分岐する",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "pricing": {
+   "month": "Free まず1本、つないでみる ¥ 0 ／人・月 いつまでも無料 8人では使えません（3人まで） Free で登録する 設計図 3枚まで 同時に走るエージェント 1体 実行の記録 7日間 Pro 毎日リリースするチームに ¥ 2,900 ／人・月 月ごとに支払い 8人で月 ¥23,200 Pro で登録する 設計図の枚数に制限なし 同時に走るエージェント 8体 承認ゲートを自由に設定 実行の記録 1年間と分岐 Enterprise 監査と統制が必要な組織に ¥ 7,800 ／人・月 月ごとに支払い 8人で月 ¥62,400 Enterprise で登録する 自社環境の中だけで実行 SSO と細かな権限管理 監査ログの書き出し 専任の導入担当",
+   "year": {
+    "text": "Free まず1本、つないでみる ¥ 0 ／人・月 いつまでも無料 8人では使えません（3人まで） Free で登録する 設計図 3枚まで 同時に走るエージェント 1体 実行の記録 7日間 Pro 毎日リリースするチームに ¥ 2,320 ／人・月 20%割引¥2,900 8人で年 ¥222,720。月額より ¥55,680 お得 Pro で登録する 設計図の枚数に制限なし 同時に走るエージェント 8体 承認ゲートを自由に設定 実行の記録 1年間と分岐 Enterprise 監査と統制が必要な組織に ¥ 5,850 ／人・月 25%割引¥7,800 8人で年 ¥561,600。月額より ¥187,200 お得 Enterprise で登録する 自社環境の中だけで実行 SSO と細かな権限管理 監査ログの書き出し 専任の導入担当",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     112,
+     0,
+     112
+    ],
+    [
+     0,
+     112,
+     0
+    ],
+    [
+     0,
+     112,
+     0
+    ],
+    [
+     0,
+     140,
+     0
+    ],
+    [
+     0,
+     112,
+     0
+    ],
+    [
+     0,
+     112,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "「@」が入っていません",
+    "taro@": "「@」の前後を確認してください",
+    "@example.com": "「@」の前後を確認してください",
+    "taro yamada@example.com": "全角文字や空白が入っています。半角で入力してください",
+    "taro@example": "「@」の後ろを確認してください（例: example.com）"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください",
+    "プランを選んでください"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "email",
+   "doneMs": 787,
+   "done": "つながりました。 taro@example.com を Pro で受け付けました。招待の順番が来たらお知らせします。（デモのため、実際には送信していません） 別のアドレスで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "opus-5-6-theme"
+  ],
+  "targets": {
+   "count": 52,
+   "under44": [],
+   "under24": 0
+  },
+  "width": 390,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "opus-5-6/index.html",
+   "opus-5-6/css/style.css",
+   "opus-5-6/js/board.js",
+   "opus-5-6/js/demos.js",
+   "opus-5-6/js/site.js"
+  ]
+ },
+ "preferences": {
+  "osDark": {
+   "attr": "dark",
+   "bg": "rgb(6, 26, 20)"
+  },
+  "still": true,
+  "hoverChangesVisual": false,
+  "faded": [],
+  "errors": []
+ }
+}

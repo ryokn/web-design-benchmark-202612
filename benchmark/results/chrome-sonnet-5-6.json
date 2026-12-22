@@ -1,0 +1,598 @@
+{
+ "engine": "chrome",
+ "version": "159.0.8154.113",
+ "dir": "sonnet-5-6",
+ "source": {
+  "files": 5,
+  "lines": 1943,
+  "bytes": 107266,
+  "byType": {
+   "js": 912,
+   "svg": 6,
+   "html": 519,
+   "css": 506
+  },
+  "absolute": [],
+  "urls": []
+ },
+ "desktop": {
+  "meta": {
+   "title": "Kairo（カイロ）— 設計と実装のあいだに、回路を。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "heroInteraction": true,
+  "overflowAtLoad": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": false,
+   "linksVisible": true
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(243, 239, 230)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(13, 14, 16)"
+   },
+   "stored": {
+    "sonnet-5-6-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(13, 14, 16)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(243, 239, 230)"
+   }
+  },
+  "sections": {
+   "h1": "設計と実装の\nあいだに、\n回路を。",
+   "cta": [
+    "ウェイトリストに登録",
+    "デモを触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "要件から PR までのリードタイム −62%",
+    "PR の一次レビューまで（中央値） 4分",
+    "月間のエージェント実行回数 1,240万回",
+    "直近 12 か月の稼働率 99.98%"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "計画から PR まで、止まらず進む",
+     "controls": [
+      {
+       "label": "テストを一度失敗させてみる",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "▶ このタスクを実行",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "会話の速さで、設計図が更新される",
+     "controls": [
+      {
+       "label": "ログイン認証",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "決済",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "通知",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "全文検索",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C レビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "指摘するだけでなく、直し方まで出す",
+     "controls": [
+      {
+       "label": "最初の状態に戻す",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "修正を適用",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "修正を適用",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D ガードレール",
+     "selected": "true",
+     "panels": 1,
+     "heading": "自律の度合いは、チームが決める",
+     "controls": [
+      {
+       "label": "level",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "PR 作成\n#319 を作成",
+  "pricing": {
+   "month": "Free 個人や小さな検証に ¥ 0 ／月 ずっと無料 Free は 3 人まで。8 人の場合は Pro 以上をご検討ください Free で始める ワークスペース 1 つ、3 人まで エージェント実行 月 100 回 構成図の自動生成 コミュニティサポート いちばん選ばれています Pro プロダクトを育てるチームに ¥ 3,600 ／人・月 月払い。いつでも解約できます（年払いなら 20% OFF） 8 人の月額 ¥28,800 12 か月で ¥345,600 Pro を予約する 人数とワークスペースは無制限 エージェント実行 1 人あたり月 2,000 回 リアルタイム設計と ADR の管理 PR の自動レビュー メールサポート（翌営業日） Enterprise 統制と監査が必要な組織に ¥ 9,800 〜／人・月 月払い。要件に応じてお見積り（年払いなら 25% OFF） 8 人の月額 ¥78,400〜 12 か月で ¥940,800〜 導入を相談する Pro のすべての機能 SSO・SCIM・監査ログ リポジトリごとの権限ポリシー 専用環境とデータ保管地域の指定 専任の導入支援",
+   "year": {
+    "text": "Free 個人や小さな検証に ¥ 0 ／月 ずっと無料 Free は 3 人まで。8 人の場合は Pro 以上をご検討ください Free で始める ワークスペース 1 つ、3 人まで エージェント実行 月 100 回 構成図の自動生成 コミュニティサポート いちばん選ばれています Pro プロダクトを育てるチームに ¥ 2,880 ／人・月 20% OFF¥3,600年払い 1 人あたり年額 ¥34,560 8 人の年額 ¥276,480 月払いより ¥69,120 お得 Pro を予約する 人数とワークスペースは無制限 エージェント実行 1 人あたり月 2,000 回 リアルタイム設計と ADR の管理 PR の自動レビュー メールサポート（翌営業日） Enterprise 統制と監査が必要な組織に ¥ 7,350 〜／人・月 25% OFF¥9,800年払い 1 人あたり年額 ¥88,200〜 8 人の年額 ¥705,600〜 月払いより ¥235,200 お得 導入を相談する Pro のすべての機能 SSO・SCIM・監査ログ リポジトリごとの権限ポリシー 専用環境とデータ保管地域の指定 専任の導入支援",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     78,
+     0,
+     78
+    ],
+    [
+     0,
+     78,
+     0
+    ],
+    [
+     0,
+     78,
+     0
+    ],
+    [
+     0,
+     78,
+     0
+    ],
+    [
+     0,
+     78,
+     0
+    ],
+    [
+     0,
+     78,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式を確認してください",
+    "taro@": "メールアドレスの形式を確認してください",
+    "@example.com": "メールアドレスの形式を確認してください",
+    "taro yamada@example.com": "メールアドレスの形式を確認してください",
+    "taro@example": "メールアドレスの形式を確認してください"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください",
+    "お名前を入力してください",
+    "チームの人数を選んでください",
+    "登録には同意が必要です"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "email",
+   "doneMs": 1324,
+   "done": "回路がつながりました 山田 花子 さん、Pro プランの招待リストに登録しました。 受付番号 KR-5871 デモのため、実際には何も送信・保存していません。 別の内容で登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "sonnet-5-6-theme"
+  ],
+  "otherWidths": {
+   "320": {
+    "over": 0,
+    "spill": []
+   },
+   "360": {
+    "over": 0,
+    "spill": []
+   },
+   "768": {
+    "over": 0,
+    "spill": []
+   },
+   "1024": {
+    "over": 0,
+    "spill": []
+   },
+   "1440": {
+    "over": 0,
+    "spill": []
+   },
+   "1920": {
+    "over": 0,
+    "spill": []
+   }
+  },
+  "width": 1280,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "sonnet-5-6/index.html",
+   "sonnet-5-6/styles.css",
+   "sonnet-5-6/circuit.js",
+   "sonnet-5-6/app.js",
+   "sonnet-5-6/favicon.svg"
+  ]
+ },
+ "phone": {
+  "meta": {
+   "title": "Kairo（カイロ）— 設計と実装のあいだに、回路を。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "heroInteraction": true,
+  "overflowAtLoad": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": true,
+   "before": false,
+   "opened": true,
+   "expanded": "true",
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "closedByButton": true,
+   "closedByEscape": true,
+   "closedByLink": true,
+   "pricingTop": 74
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(243, 239, 230)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(13, 14, 16)"
+   },
+   "stored": {
+    "sonnet-5-6-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(13, 14, 16)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(243, 239, 230)"
+   }
+  },
+  "sections": {
+   "h1": "設計と実装の\nあいだに、\n回路を。",
+   "cta": [
+    "ウェイトリストに登録",
+    "デモを触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "要件から PR までのリードタイム −62%",
+    "PR の一次レビューまで（中央値） 4分",
+    "月間のエージェント実行回数 1,240万回",
+    "直近 12 か月の稼働率 99.98%"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "計画から PR まで、止まらず進む",
+     "controls": [
+      {
+       "label": "テストを一度失敗させてみる",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "▶ このタスクを実行",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "会話の速さで、設計図が更新される",
+     "controls": [
+      {
+       "label": "ログイン認証",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "決済",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "通知",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "全文検索",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C レビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "指摘するだけでなく、直し方まで出す",
+     "controls": [
+      {
+       "label": "最初の状態に戻す",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "修正を適用",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "修正を適用",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D ガードレール",
+     "selected": "true",
+     "panels": 1,
+     "heading": "自律の度合いは、チームが決める",
+     "controls": [
+      {
+       "label": "level",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "PR 作成\n#319 を作成",
+  "pricing": {
+   "month": "Free 個人や小さな検証に ¥ 0 ／月 ずっと無料 Free は 3 人まで。8 人の場合は Pro 以上をご検討ください Free で始める ワークスペース 1 つ、3 人まで エージェント実行 月 100 回 構成図の自動生成 コミュニティサポート いちばん選ばれています Pro プロダクトを育てるチームに ¥ 3,600 ／人・月 月払い。いつでも解約できます（年払いなら 20% OFF） 8 人の月額 ¥28,800 12 か月で ¥345,600 Pro を予約する 人数とワークスペースは無制限 エージェント実行 1 人あたり月 2,000 回 リアルタイム設計と ADR の管理 PR の自動レビュー メールサポート（翌営業日） Enterprise 統制と監査が必要な組織に ¥ 9,800 〜／人・月 月払い。要件に応じてお見積り（年払いなら 25% OFF） 8 人の月額 ¥78,400〜 12 か月で ¥940,800〜 導入を相談する Pro のすべての機能 SSO・SCIM・監査ログ リポジトリごとの権限ポリシー 専用環境とデータ保管地域の指定 専任の導入支援",
+   "year": {
+    "text": "Free 個人や小さな検証に ¥ 0 ／月 ずっと無料 Free は 3 人まで。8 人の場合は Pro 以上をご検討ください Free で始める ワークスペース 1 つ、3 人まで エージェント実行 月 100 回 構成図の自動生成 コミュニティサポート いちばん選ばれています Pro プロダクトを育てるチームに ¥ 2,880 ／人・月 20% OFF¥3,600年払い 1 人あたり年額 ¥34,560 8 人の年額 ¥276,480 月払いより ¥69,120 お得 Pro を予約する 人数とワークスペースは無制限 エージェント実行 1 人あたり月 2,000 回 リアルタイム設計と ADR の管理 PR の自動レビュー メールサポート（翌営業日） Enterprise 統制と監査が必要な組織に ¥ 7,350 〜／人・月 25% OFF¥9,800年払い 1 人あたり年額 ¥88,200〜 8 人の年額 ¥705,600〜 月払いより ¥235,200 お得 導入を相談する Pro のすべての機能 SSO・SCIM・監査ログ リポジトリごとの権限ポリシー 専用環境とデータ保管地域の指定 専任の導入支援",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     132,
+     0,
+     132
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ],
+    [
+     0,
+     105,
+     0
+    ],
+    [
+     0,
+     132,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式を確認してください",
+    "taro@": "メールアドレスの形式を確認してください",
+    "@example.com": "メールアドレスの形式を確認してください",
+    "taro yamada@example.com": "メールアドレスの形式を確認してください",
+    "taro@example": "メールアドレスの形式を確認してください"
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください",
+    "お名前を入力してください",
+    "チームの人数を選んでください",
+    "登録には同意が必要です"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "email",
+   "doneMs": 1338,
+   "done": "回路がつながりました 山田 花子 さん、Pro プランの招待リストに登録しました。 受付番号 KR-5871 デモのため、実際には何も送信・保存していません。 別の内容で登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "sonnet-5-6-theme"
+  ],
+  "targets": {
+   "count": 49,
+   "under44": [],
+   "under24": 0
+  },
+  "width": 390,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "sonnet-5-6/index.html",
+   "sonnet-5-6/styles.css",
+   "sonnet-5-6/circuit.js",
+   "sonnet-5-6/app.js",
+   "sonnet-5-6/favicon.svg"
+  ]
+ },
+ "preferences": {
+  "osDark": {
+   "attr": "dark",
+   "bg": "rgb(13, 14, 16)"
+  },
+  "still": true,
+  "hoverChangesVisual": true,
+  "faded": [],
+  "errors": []
+ }
+}

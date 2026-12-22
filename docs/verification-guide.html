@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>web-design-benchmark-202612 使い方・動作確認ガイド</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg:#f6f7fb; --card:#fff; --text:#1f2330; --muted:#5d6475; --line:#e1e4ec; --accent:#3b6cf6; --ok:#1a7f4b; --ng:#b42318; --code:#0f172a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Segoe UI",sans-serif; line-height:1.7; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 1.6rem; margin: 8px 0 4px; }
+  h2 { font-size: 1.2rem; margin: 0 0 12px; border-left: 4px solid var(--accent); padding-left: 10px; }
+  .lead, .note { color: var(--muted); font-size: .92rem; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 12px; margin: 18px 0; }
+  .cmd { margin: 12px 0 16px; }
+  .cmd-title { font-weight: 600; margin-bottom: 6px; }
+  .cmd-box { display:flex; align-items:stretch; gap:8px; }
+  pre { margin:0; background:var(--code); color:#e6edf7; padding:10px 12px; border-radius:8px; overflow-x:auto; font-size:.86rem; flex:1; white-space:pre-wrap; word-break:break-all; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  button { cursor:pointer; border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:6px 12px; font-size:.88rem; white-space:nowrap; }
+  button:disabled { opacity:.6; cursor:default; }
+  .feedback { font-size:.82rem; color:var(--ok); margin-left:6px; visibility:hidden; }
+  .feedback.show { visibility:visible; }
+  @media (max-width: 640px) { .cmd-box { flex-direction:column; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>web-design-benchmark-202612 使い方・動作確認ガイド</h1>
+  <p class="lead">比較トップと5つの LP の起動と検証を、コピーボタンで確認するためのページです。コマンドはリポジトリ直下で実行します。最終更新: 2026-12-23</p>
+
+  <section id="setup">
+    <h2>1. セットアップと起動</h2>
+    <p class="note">必要なもの: Node.js 22 以降と Chrome。依存パッケージのインストールは不要です（3 の LP の検証だけ、Playwright を使います）。</p>
+
+    <div class="cmd">
+      <div class="cmd-title">GitHub Pages と同じサブパスで配信（止めるときは Ctrl+C）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/serve.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">比較トップを開く（別のターミナルで）</div>
+      <div class="cmd-box">
+        <pre><code>open http://127.0.0.1:8000/web-design-benchmark-202612/</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p class="note">ポートを変えるときは、<code>serve.mjs</code> の後ろに番号を付けます。</p>
+  </section>
+
+  <section id="tests">
+    <h2>2. テスト</h2>
+
+    <div class="cmd">
+      <div class="cmd-title">比較トップの検証</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/top.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p class="note">サーバーと Chrome は自動で起動し、終わると止まります。390px と 1280px の両方で、コンソールエラー、横スクロール、5つのリンク、全画像の表示、リンク先を調べ、最後に「問題なし」と出れば合格です。</p>
+
+    <div class="cmd">
+      <div class="cmd-title">スクリーンショットも保存する</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/top.mjs --shots /tmp/web-design-top</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="lp">
+    <h2>3. 5つの LP の検証</h2>
+    <p class="note">Playwright をリポジトリの外（<code>/tmp/kairo-pw</code>）に入れて使います。上から順に、1つずつ実行します。</p>
+
+    <div class="cmd">
+      <div class="cmd-title">Playwright と WebKit を入れる（初回だけ）</div>
+      <div class="cmd-box">
+        <pre><code>(mkdir -p /tmp/kairo-pw &amp;&amp; cd /tmp/kairo-pw &amp;&amp; npm init -y &amp;&amp; npm install playwright &amp;&amp; PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers npx playwright install webkit)</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">場所を指定する（ターミナルを開くたびに）</div>
+      <div class="cmd-box">
+        <pre><code>export PLAYWRIGHT=file:///tmp/kairo-pw/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">Chrome で検証（約1分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/lp.mjs chrome</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">WebKit で検証（約1分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/lp.mjs webkit</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">スクリーンショットを撮り直す（約15秒）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/shots.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <p class="note">結果は <code>benchmark/results/</code> と <code>benchmark/screenshots/</code> に上書きされます。読み方と評価は <a href="../benchmark/report.html">検証レポート</a>にあります。</p>
+  </section>
+
+  <section id="commands">
+    <h2>4. 代表コマンド</h2>
+
+    <div class="cmd">
+      <div class="cmd-title">配信の応答を確認（1 のサーバーを起動してから）</div>
+      <div class="cmd-box">
+        <pre><code>curl -i http://127.0.0.1:8000/web-design-benchmark-202612/</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">workflow の YAML を読み込めるか確認</div>
+      <div class="cmd-box">
+        <pre><code>ruby -ryaml -e 'YAML.load_file(ARGV[0]); puts "OK"' .github/workflows/deploy-pages.yml</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">検証レポートの HTML 版を作り直す（REPORT.md を変えたとき）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/build-report.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">この worktree のトークン使用量を集計</div>
+      <div class="cmd-box">
+        <pre><code>python3 benchmark/usage.py "$PWD"</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="public">
+    <h2>5. 公開後の確認</h2>
+    <p class="note">main に取り込まれ、配信が終わってから行います。</p>
+
+    <div class="cmd">
+      <div class="cmd-title">公開ページを検証</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/top.mjs https://ryokn.github.io/web-design-benchmark-202612/</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+    <p class="note">iPhone の Safari で <a href="https://ryokn.github.io/web-design-benchmark-202612/">公開ページ</a>を開き、横スクロールが出ないことと、5つの「開く」を押せることも確かめます。</p>
+  </section>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  // ---- コピーボタン ----
+  function showFeedback(btn, text) {
+    var fb = btn.parentNode.querySelector(".feedback");
+    if (!fb) return;
+    fb.textContent = text;
+    fb.classList.add("show");
+    setTimeout(function () { fb.classList.remove("show"); }, 1600);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var code = btn.parentNode.querySelector("code");
+      var text = code ? code.textContent : "";
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(
+          function () { showFeedback(btn, "コピーしました"); },
+          function () { showFeedback(btn, fallbackCopy(text) ? "コピーしました" : "コピーできませんでした"); }
+        );
+      } else {
+        showFeedback(btn, fallbackCopy(text) ? "コピーしました" : "コピーできませんでした");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
