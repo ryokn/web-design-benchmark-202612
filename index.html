@@ -7,59 +7,150 @@
 <link rel="icon" href="data:,">
 <style>
   * { box-sizing: border-box; }
-  body { max-width: 720px; margin: 0 auto; padding: 24px 16px; font-family: sans-serif; line-height: 1.7; color: #222; background: #fff; }
+  body { max-width: 960px; margin: 0 auto; padding: 24px 16px; font-family: sans-serif; line-height: 1.7; color: #222; background: #fff; }
   h1 { margin: 0 0 8px; font-size: 1.5rem; }
-  ul { list-style: none; margin: 24px 0; padding: 0; border-top: 1px solid #ccc; }
-  li { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid #ccc; }
-  h2 { margin: 0; font-size: 1.1rem; }
-  li p { margin: 0; font-size: .9rem; color: #555; overflow-wrap: anywhere; }
-  li a { flex: none; padding: 10px 20px; border: 1px solid #555; color: #222; text-decoration: none; }
-  li a:hover { background: #eee; }
+  h2 { margin: 0; font-size: 1.2rem; }
+  p { margin: 8px 0; }
+  ul { list-style: none; margin: 24px 0; padding: 0; }
+  li { padding: 24px 0; border-top: 1px solid #ccc; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .sub { margin: 0; font-size: .9rem; color: #555; overflow-wrap: anywhere; }
+  .open, .report { display: inline-block; flex: none; padding: 10px 20px; border: 1px solid #555; color: #222; text-decoration: none; }
+  .open:hover, .report:hover { background: #eee; }
+  /* PC とスマホの画像が同じ高さで並ぶ比率 */
+  .shots { display: grid; grid-template-columns: 1600fr 462fr 1600fr 462fr; gap: 8px; margin: 12px 0; }
+  .shots img { display: block; width: 100%; height: auto; border: 1px solid #ccc; }
+  dl { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; }
+  dt { font-size: .8rem; color: #555; }
+  dd { margin: 0; }
+  .note { font-size: .9rem; color: #555; }
+  @media (max-width: 640px) {
+    .shots { grid-template-columns: 1600fr 462fr; }
+    dl .wide { flex-basis: 100%; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Web デザイン 5モデル比較</h1>
   <p>同じ仕様書を5つのモデルに渡し、それぞれに作らせた架空プロダクト「Kairo（カイロ）」の LP を見比べるページです。「開く」で新しいタブに表示します。</p>
+  <p>必須機能は5つとも達成し、コンソールエラーと横スクロールは0件でした。差が出たのはデザインと細部です。</p>
+  <p><a class="report" href="./benchmark/report.html">検証レポートを読む</a></p>
 </header>
 <main>
 <ul>
-  <li>
-    <div>
-      <h2>Claude Opus 5.6</h2>
-      <p>Claude Code（claude-opus-5-6）</p>
+  <li id="opus-5-6">
+    <div class="head">
+      <div>
+        <h2>Claude Opus 5.6</h2>
+        <p class="sub">Claude Code（claude-opus-5-6）</p>
+      </div>
+      <a class="open" href="./opus-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.6 の LP を開く（新しいタブ）">開く</a>
     </div>
-    <a href="./opus-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.6 の LP を開く（新しいタブ）">開く</a>
+    <p>深い緑と琥珀色の「回路」。ヒーローの部品を動かせて、配線がページの最後までつながります。</p>
+    <div class="shots">
+      <img src="./benchmark/screenshots/opus-5-6-pc-light-top.jpg" width="1280" height="800" alt="Claude Opus 5.6 の LP（PC、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-6-sp-light-top.jpg" width="390" height="844" alt="Claude Opus 5.6 の LP（スマホ、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-6-pc-dark-top.jpg" width="1280" height="800" alt="Claude Opus 5.6 の LP（PC、ダーク）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-6-sp-dark-top.jpg" width="390" height="844" alt="Claude Opus 5.6 の LP（スマホ、ダーク）" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>所要時間</dt><dd>14分57秒</dd></div>
+      <div><dt>出力トークン</dt><dd>92,023</dd></div>
+      <div><dt>コード</dt><dd>1,684 行</dd></div>
+      <div class="wide"><dt>見つかった主な不具合</dt><dd>なし</dd></div>
+    </dl>
   </li>
-  <li>
-    <div>
-      <h2>Claude Sonnet 5.6</h2>
-      <p>Claude Code（claude-sonnet-5-6）</p>
+  <li id="sonnet-5-6">
+    <div class="head">
+      <div>
+        <h2>Claude Sonnet 5.6</h2>
+        <p class="sub">Claude Code（claude-sonnet-5-6）</p>
+      </div>
+      <a class="open" href="./sonnet-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.6 の LP を開く（新しいタブ）">開く</a>
     </div>
-    <a href="./sonnet-5-6/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.6 の LP を開く（新しいタブ）">開く</a>
+    <p>紙の色と朱に、明朝の見出し。落ち着いた誌面のような構成で、4つのデモを触れます。</p>
+    <div class="shots">
+      <img src="./benchmark/screenshots/sonnet-5-6-pc-light-top.jpg" width="1280" height="800" alt="Claude Sonnet 5.6 の LP（PC、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-6-sp-light-top.jpg" width="390" height="844" alt="Claude Sonnet 5.6 の LP（スマホ、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-6-pc-dark-top.jpg" width="1280" height="800" alt="Claude Sonnet 5.6 の LP（PC、ダーク）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-6-sp-dark-top.jpg" width="390" height="844" alt="Claude Sonnet 5.6 の LP（スマホ、ダーク）" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>所要時間</dt><dd>13分49秒</dd></div>
+      <div><dt>出力トークン</dt><dd>87,376</dd></div>
+      <div><dt>コード</dt><dd>1,943 行</dd></div>
+      <div class="wide"><dt>見つかった主な不具合</dt><dd>スマホで飾りの線が文字を横切る</dd></div>
+    </dl>
   </li>
-  <li>
-    <div>
-      <h2>Claude Opus 5.5</h2>
-      <p>Claude Code（claude-opus-5-5）</p>
+  <li id="opus-5-5">
+    <div class="head">
+      <div>
+        <h2>Claude Opus 5.5</h2>
+        <p class="sub">Claude Code（claude-opus-5-5）</p>
+      </div>
+      <a class="open" href="./opus-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.5 の LP を開く（新しいタブ）">開く</a>
     </div>
-    <a href="./opus-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Opus 5.5 の LP を開く（新しいタブ）">開く</a>
+    <p>生成りと朱色に、光やグラデーション。演出の種類とコード量が最も多い LP です。</p>
+    <div class="shots">
+      <img src="./benchmark/screenshots/opus-5-5-pc-light-top.jpg" width="1280" height="800" alt="Claude Opus 5.5 の LP（PC、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-5-sp-light-top.jpg" width="390" height="844" alt="Claude Opus 5.5 の LP（スマホ、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-5-pc-dark-top.jpg" width="1280" height="800" alt="Claude Opus 5.5 の LP（PC、ダーク）" loading="lazy">
+      <img src="./benchmark/screenshots/opus-5-5-sp-dark-top.jpg" width="390" height="844" alt="Claude Opus 5.5 の LP（スマホ、ダーク）" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>所要時間</dt><dd>20分14秒</dd></div>
+      <div><dt>出力トークン</dt><dd>102,512</dd></div>
+      <div><dt>コード</dt><dd>3,756 行</dd></div>
+      <div class="wide"><dt>見つかった主な不具合</dt><dd>登録完了の表示が画面外に隠れることがある</dd></div>
+    </dl>
   </li>
-  <li>
-    <div>
-      <h2>Claude Sonnet 5.5</h2>
-      <p>Claude Code（claude-sonnet-5-5）</p>
+  <li id="sonnet-5-5">
+    <div class="head">
+      <div>
+        <h2>Claude Sonnet 5.5</h2>
+        <p class="sub">Claude Code（claude-sonnet-5-5）</p>
+      </div>
+      <a class="open" href="./sonnet-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.5 の LP を開く（新しいタブ）">開く</a>
     </div>
-    <a href="./sonnet-5-5/index.html" target="_blank" rel="noopener" aria-label="Claude Sonnet 5.5 の LP を開く（新しいタブ）">開く</a>
+    <p>明朝の見出しに、ライトは深緑、ダークは蛍光ライム。情報量が最も多い LP です。</p>
+    <div class="shots">
+      <img src="./benchmark/screenshots/sonnet-5-5-pc-light-top.jpg" width="1280" height="800" alt="Claude Sonnet 5.5 の LP（PC、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-5-sp-light-top.jpg" width="390" height="844" alt="Claude Sonnet 5.5 の LP（スマホ、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-5-pc-dark-top.jpg" width="1280" height="800" alt="Claude Sonnet 5.5 の LP（PC、ダーク）" loading="lazy">
+      <img src="./benchmark/screenshots/sonnet-5-5-sp-dark-top.jpg" width="390" height="844" alt="Claude Sonnet 5.5 の LP（スマホ、ダーク）" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>所要時間</dt><dd>11分54秒</dd></div>
+      <div><dt>出力トークン</dt><dd>89,011</dd></div>
+      <div><dt>コード</dt><dd>1,976 行</dd></div>
+      <div class="wide"><dt>見つかった主な不具合</dt><dd>登録完了の表示が画面外に隠れることがある</dd></div>
+    </dl>
   </li>
-  <li>
-    <div>
-      <h2>GPT-6.3 Astra</h2>
-      <p>Codex（gpt-6.3-astra）</p>
+  <li id="gpt-6-3-astra">
+    <div class="head">
+      <div>
+        <h2>GPT-6.3 Astra</h2>
+        <p class="sub">Codex（gpt-6.3-astra）</p>
+      </div>
+      <a class="open" href="./gpt-6-3-astra/index.html" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra の LP を開く（新しいタブ）">開く</a>
     </div>
-    <a href="./gpt-6-3-astra/index.html" target="_blank" rel="noopener" aria-label="GPT-6.3 Astra の LP を開く（新しいタブ）">開く</a>
+    <p>白と青に、立体の3枚の板。最も短い時間と少ないコードで作られた、簡潔な LP です。</p>
+    <div class="shots">
+      <img src="./benchmark/screenshots/gpt-6-3-astra-pc-light-top.jpg" width="1280" height="800" alt="GPT-6.3 Astra の LP（PC、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/gpt-6-3-astra-sp-light-top.jpg" width="390" height="844" alt="GPT-6.3 Astra の LP（スマホ、ライト）" loading="lazy">
+      <img src="./benchmark/screenshots/gpt-6-3-astra-pc-dark-top.jpg" width="1280" height="800" alt="GPT-6.3 Astra の LP（PC、ダーク）" loading="lazy">
+      <img src="./benchmark/screenshots/gpt-6-3-astra-sp-dark-top.jpg" width="390" height="844" alt="GPT-6.3 Astra の LP（スマホ、ダーク）" loading="lazy">
+    </div>
+    <dl>
+      <div><dt>所要時間</dt><dd>9分45秒</dd></div>
+      <div><dt>出力トークン</dt><dd>24,584</dd></div>
+      <div><dt>コード</dt><dd>812 行</dd></div>
+      <div class="wide"><dt>見つかった主な不具合</dt><dd>一部の画面でヒーローの背後に斑点が出る</dd></div>
+    </dl>
   </li>
 </ul>
+<p class="note">各モデル1回だけの試行です。検証と評価は、比較対象と同じ Claude Opus 5.6 が行いました。</p>
 </main>
 </body>
 </html>

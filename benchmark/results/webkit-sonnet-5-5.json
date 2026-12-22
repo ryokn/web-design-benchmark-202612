@@ -1,0 +1,595 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "dir": "sonnet-5-5",
+ "source": {
+  "files": 4,
+  "lines": 1976,
+  "bytes": 122185,
+  "byType": {
+   "js": 802,
+   "html": 591,
+   "css": 583
+  },
+  "absolute": [],
+  "urls": []
+ },
+ "desktop": {
+  "meta": {
+   "title": "Kairo（カイロ）— 仕様を書けば、回路が動き出す。自律型 AI ワークフロー基盤",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "faded": [
+   "INFO 既存の user-service への影響は参照 "
+  ],
+  "menu": {
+   "burgerVisible": false,
+   "linksVisible": true
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(243, 240, 231)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 12)"
+   },
+   "stored": {
+    "sonnet-5-5-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 12)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(243, 240, 231)"
+   }
+  },
+  "sections": {
+   "h1": "仕様を書けば、\n回路が動き出す。",
+   "cta": [
+    "ウェイトリストに参加",
+    "デモを触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "レビュー待ち時間 −62% PR が出てから最初の指摘が返るまでの中央値",
+    "リリース頻度 3.8× 導入前 6 か月と、導入後 6 か月の比較",
+    "1 日に流れるタスク 12,400+ 設計・実装・検証を合わせた自律実行の件数",
+    "ワークフロー稼働率 99.98% 直近 12 か月、全リージョンの平均"
+   ],
+   "cases": 6,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "要件を話すと、構成図が育つ。",
+     "controls": [
+      {
+       "label": "通知サービスを追加",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "決済のリトライ設計",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "検索を高速化",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "Issue から本番まで、手を離して流す。",
+     "controls": [
+      {
+       "label": "デプロイ前に人の承認を挟む",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "実行する",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "リセット",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C ガードレール",
+     "selected": "true",
+     "panels": 1,
+     "heading": "速さは、安全のうえに。",
+     "controls": [
+      {
+       "label": "秘密情報",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "破壊的操作",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "ライセンス",
+       "type": "checkbox",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D リプレイ＆監査",
+     "selected": "true",
+     "panels": 1,
+     "heading": "あの日の判断を、いつでも巻き戻せる。",
+     "controls": [
+      {
+       "label": "replayRange",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "承認して全工程が完了",
+  "pricing": {
+   "month": "Free 個人・小さな検証に ¥ 0 / 月 ずっと無料。カード登録は不要です。 Free で始める ワークフロー 3 本まで リポジトリ 1 件 エージェント実行 月 200 回 リアルタイム設計ボード（閲覧のみ共有） コミュニティサポート RECOMMENDED Pro 成長中の開発チームに ¥ 3,200 / ユーザー / 月 年額払いに切り替えると 20% OFF Pro のウェイトリストへ ワークフロー・リポジトリ 無制限 エージェント実行 月 10,000 回 / ユーザー リアルタイム設計ボード（共同編集） 承認ゲート＆ガードレール リプレイ 90 日保存 メールサポート（1 営業日以内） Enterprise 全社展開・厳格な統制に ¥ 9,800 / ユーザー / 月 年額払いに切り替えると 25% OFF 営業に相談する Pro のすべて SSO / SAML・SCIM VPC 内・オンプレミス展開 監査ログ無期限・改ざん検知 SLA 99.95%・専任のサポート担当",
+   "year": {
+    "text": "Free 個人・小さな検証に ¥ 0 / 月 ずっと無料。カード登録は不要です。 Free で始める ワークフロー 3 本まで リポジトリ 1 件 エージェント実行 月 200 回 リアルタイム設計ボード（閲覧のみ共有） コミュニティサポート RECOMMENDED Pro 成長中の開発チームに ¥ 2,560 / ユーザー / 月 20% OFF 年間 ¥7,680 おトク（年額 ¥30,720 を一括払い） Pro のウェイトリストへ ワークフロー・リポジトリ 無制限 エージェント実行 月 10,000 回 / ユーザー リアルタイム設計ボード（共同編集） 承認ゲート＆ガードレール リプレイ 90 日保存 メールサポート（1 営業日以内） Enterprise 全社展開・厳格な統制に ¥ 7,350 / ユーザー / 月 25% OFF 年間 ¥29,400 おトク（年額 ¥88,200 を一括払い） 営業に相談する Pro のすべて SSO / SAML・SCIM VPC 内・オンプレミス展開 監査ログ無期限・改ざん検知 SLA 99.95%・専任のサポート担当",
+    "settledMs": 520
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     80,
+     0,
+     80
+    ],
+    [
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     108,
+     0
+    ],
+    [
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     80,
+     0
+    ],
+    [
+     0,
+     80,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro@": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "@example.com": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro yamada@example.com": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro@example": "メールアドレスの形式が正しくありません（例: you@example.com）。"
+   },
+   "emptyErrors": [
+    "お名前を入力してください。",
+    "メールアドレスを入力してください。",
+    "チームの規模を選択してください。",
+    "案内メールへの同意が必要です。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "wf-name",
+   "doneMs": 1307,
+   "done": "回路が、つながりました。 山田 花子 さん、ありがとうございます。taro@example.com 宛に、招待の準備ができ次第ご案内します（※ デモのため実際には送信されません）。 あなたの順番 #1871 別のメールで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "doneVisiblePercent": 51,
+   "reopened": true
+  },
+  "storageKeys": [
+   "sonnet-5-5-theme"
+  ],
+  "otherWidths": {
+   "320": {
+    "over": 0,
+    "spill": []
+   },
+   "360": {
+    "over": 0,
+    "spill": []
+   },
+   "768": {
+    "over": 0,
+    "spill": []
+   },
+   "1024": {
+    "over": 0,
+    "spill": []
+   },
+   "1440": {
+    "over": 0,
+    "spill": []
+   },
+   "1920": {
+    "over": 0,
+    "spill": []
+   }
+  },
+  "width": 1280,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "sonnet-5-5/index.html",
+   "sonnet-5-5/styles.css",
+   "sonnet-5-5/hero.js",
+   "sonnet-5-5/main.js"
+  ]
+ },
+ "phone": {
+  "meta": {
+   "title": "Kairo（カイロ）— 仕様を書けば、回路が動き出す。自律型 AI ワークフロー基盤",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "Canvas",
+   "moves": true
+  },
+  "overflowAtLoad": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": true,
+   "before": false,
+   "opened": true,
+   "expanded": "true",
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "closedByButton": true,
+   "closedByEscape": true,
+   "closedByLink": true,
+   "pricingTop": 80
+  },
+  "theme": {
+   "osLight": {
+    "attr": "light",
+    "bg": "rgb(243, 240, 231)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 12)"
+   },
+   "stored": {
+    "sonnet-5-5-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 13, 12)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(243, 240, 231)"
+   }
+  },
+  "sections": {
+   "h1": "仕様を書けば、\n回路が動き出す。",
+   "cta": [
+    "ウェイトリストに参加",
+    "デモを触ってみる"
+   ],
+   "logos": 6,
+   "metrics": [
+    "レビュー待ち時間 −62% PR が出てから最初の指摘が返るまでの中央値",
+    "リリース頻度 3.8× 導入前 6 か月と、導入後 6 か月の比較",
+    "1 日に流れるタスク 12,400+ 設計・実装・検証を合わせた自律実行の件数",
+    "ワークフロー稼働率 99.98% 直近 12 か月、全リージョンの平均"
+   ],
+   "cases": 6,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 4,
+   "items": [
+    {
+     "tab": "A リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "要件を話すと、構成図が育つ。",
+     "controls": [
+      {
+       "label": "通知サービスを追加",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "決済のリトライ設計",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "検索を高速化",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "B 自律ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "Issue から本番まで、手を離して流す。",
+     "controls": [
+      {
+       "label": "デプロイ前に人の承認を挟む",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "実行する",
+       "type": "button",
+       "changed": true
+      },
+      {
+       "label": "リセット",
+       "type": "button",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "C ガードレール",
+     "selected": "true",
+     "panels": 1,
+     "heading": "速さは、安全のうえに。",
+     "controls": [
+      {
+       "label": "秘密情報",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "破壊的操作",
+       "type": "checkbox",
+       "changed": true
+      },
+      {
+       "label": "ライセンス",
+       "type": "checkbox",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "D リプレイ＆監査",
+     "selected": "true",
+     "panels": 1,
+     "heading": "あの日の判断を、いつでも巻き戻せる。",
+     "controls": [
+      {
+       "label": "replayRange",
+       "type": "range",
+       "changed": true
+      }
+     ],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "承認して全工程が完了",
+  "pricing": {
+   "month": "Free 個人・小さな検証に ¥ 0 / 月 ずっと無料。カード登録は不要です。 Free で始める ワークフロー 3 本まで リポジトリ 1 件 エージェント実行 月 200 回 リアルタイム設計ボード（閲覧のみ共有） コミュニティサポート RECOMMENDED Pro 成長中の開発チームに ¥ 3,200 / ユーザー / 月 年額払いに切り替えると 20% OFF Pro のウェイトリストへ ワークフロー・リポジトリ 無制限 エージェント実行 月 10,000 回 / ユーザー リアルタイム設計ボード（共同編集） 承認ゲート＆ガードレール リプレイ 90 日保存 メールサポート（1 営業日以内） Enterprise 全社展開・厳格な統制に ¥ 9,800 / ユーザー / 月 年額払いに切り替えると 25% OFF 営業に相談する Pro のすべて SSO / SAML・SCIM VPC 内・オンプレミス展開 監査ログ無期限・改ざん検知 SLA 99.95%・専任のサポート担当",
+   "year": {
+    "text": "Free 個人・小さな検証に ¥ 0 / 月 ずっと無料。カード登録は不要です。 Free で始める ワークフロー 3 本まで リポジトリ 1 件 エージェント実行 月 200 回 リアルタイム設計ボード（閲覧のみ共有） コミュニティサポート RECOMMENDED Pro 成長中の開発チームに ¥ 2,560 / ユーザー / 月 20% OFF 年間 ¥7,680 おトク（年額 ¥30,720 を一括払い） Pro のウェイトリストへ ワークフロー・リポジトリ 無制限 エージェント実行 月 10,000 回 / ユーザー リアルタイム設計ボード（共同編集） 承認ゲート＆ガードレール リプレイ 90 日保存 メールサポート（1 営業日以内） Enterprise 全社展開・厳格な統制に ¥ 7,350 / ユーザー / 月 25% OFF 年間 ¥29,400 おトク（年額 ¥88,200 を一括払い） 営業に相談する Pro のすべて SSO / SAML・SCIM VPC 内・オンプレミス展開 監査ログ無期限・改ざん検知 SLA 99.95%・専任のサポート担当",
+    "settledMs": 519
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 6,
+   "items": [
+    [
+     136,
+     0,
+     136
+    ],
+    [
+     0,
+     164,
+     0
+    ],
+    [
+     0,
+     164,
+     0
+    ],
+    [
+     0,
+     136,
+     0
+    ],
+    [
+     0,
+     136,
+     0
+    ],
+    [
+     0,
+     136,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro@": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "@example.com": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro yamada@example.com": "メールアドレスの形式が正しくありません（例: you@example.com）。",
+    "taro@example": "メールアドレスの形式が正しくありません（例: you@example.com）。"
+   },
+   "emptyErrors": [
+    "お名前を入力してください。",
+    "メールアドレスを入力してください。",
+    "チームの規模を選択してください。",
+    "案内メールへの同意が必要です。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "wf-name",
+   "doneMs": 1319,
+   "done": "回路が、つながりました。 山田 花子 さん、ありがとうございます。taro@example.com 宛に、招待の準備ができ次第ご案内します（※ デモのため実際には送信されません）。 あなたの順番 #1871 別のメールで登録する",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "doneVisiblePercent": 52,
+   "reopened": true
+  },
+  "storageKeys": [
+   "sonnet-5-5-theme"
+  ],
+  "targets": {
+   "count": 55,
+   "under44": [],
+   "under24": 0
+  },
+  "width": 390,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "sonnet-5-5/index.html",
+   "sonnet-5-5/styles.css",
+   "sonnet-5-5/hero.js",
+   "sonnet-5-5/main.js"
+  ]
+ },
+ "preferences": {
+  "osDark": {
+   "attr": "dark",
+   "bg": "rgb(11, 13, 12)"
+  },
+  "still": true,
+  "hoverChangesVisual": false,
+  "faded": [],
+  "errors": []
+ }
+}

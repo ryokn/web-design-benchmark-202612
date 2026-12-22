@@ -72,7 +72,7 @@ try {
     await sleep(500);
     return {
       cmd, errors, status,
-      evaluate: async (expression) => (await cmd('Runtime.evaluate', { expression, returnByValue: true })).result.value,
+      evaluate: async (expression) => (await cmd('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })).result.value,
     };
   }
 
@@ -80,7 +80,7 @@ try {
   async function clickLink(page, index, mobile, browserContextId) {
     const tabs = async () => (await send('Target.getTargets')).targetInfos.filter((t) => t.browserContextId === browserContextId);
     const known = new Set((await tabs()).map((t) => t.targetId));
-    const { x, y } = await page.evaluate(`(() => { const a = document.querySelectorAll('main a')[${index}]; a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+    const { x, y } = await page.evaluate(`(() => { const a = document.querySelectorAll('a.open')[${index}]; a.scrollIntoView({ block: 'center' }); const r = a.getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
     if (mobile) {
       await page.cmd('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
       await page.cmd('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
@@ -105,12 +105,23 @@ try {
     const page = await open(base, view, browserContextId);
     const info = await page.evaluate(`({
       inner: innerWidth, scroll: document.documentElement.scrollWidth,
-      links: [...document.querySelectorAll('main a')].map((a) => ({ raw: a.getAttribute('href'), url: a.href, h: a.getBoundingClientRect().height })),
+      links: [...document.querySelectorAll('a.open')].map((a) => ({ raw: a.getAttribute('href'), url: a.href, h: a.getBoundingClientRect().height })),
     })`);
     check(page.status === 200, `${name} 比較トップ HTTP ${page.status}`);
     check(info.inner === view.width && info.scroll <= view.width, `${name} 横スクロールなし（表示幅 ${info.inner} / 内容の幅 ${info.scroll}）`);
     check(DIRS.every((d, i) => info.links[i]?.raw.startsWith(`./${d}/`)) && info.links.length === DIRS.length, `${name} 5つのリンクが相対パス`);
     check(info.links.every((l) => l.h >= 44), `${name} リンクの高さ 44px 以上（最小 ${Math.min(...info.links.map((l) => l.h))}）`);
+    // 全画像を読み込ませ、すべてのリンク先と参照の書き方を調べる
+    const refs = await page.evaluate(`(async () => {
+      const images = [...document.images]; images.forEach((i) => { i.loading = 'eager'; });
+      await Promise.all(images.map((i) => i.decode().catch(() => {})));
+      const all = [...document.querySelectorAll('[href], [src]')].map((e) => e.getAttribute('href') ?? e.getAttribute('src')).filter((u) => !/^(data:|#)/.test(u));
+      const bad = []; for (const u of new Set(all)) if (!(await fetch(u)).ok) bad.push(u);
+      return { images: images.length, broken: images.filter((i) => !i.naturalWidth).map((i) => i.getAttribute('src')), total: new Set(all).size, notRelative: all.filter((u) => !u.startsWith('./')), bad, scroll: document.documentElement.scrollWidth };
+    })()`);
+    check(refs.images > 0 && !refs.broken.length, `${name} 画像 ${refs.images} 枚がすべて表示される ${refs.broken.join(' ')}`);
+    check(!refs.bad.length && !refs.notRelative.length, `${name} リンクと画像 ${refs.total} 件がすべて相対パスで開ける ${[...refs.bad, ...refs.notRelative].join(' ')}`);
+    check(refs.scroll <= view.width, `${name} 画像の読み込み後も横スクロールなし`);
     if (shots) {
       fs.mkdirSync(shots, { recursive: true });
       const { data } = await page.cmd('Page.captureScreenshot', { format: 'png' });

@@ -29,11 +29,11 @@
 <body>
 <main>
   <h1>web-design-benchmark-202612 使い方・動作確認ガイド</h1>
-  <p class="lead">比較トップの起動と検証を、コピーボタンで確認するためのページです。コマンドはリポジトリ直下で実行します。最終更新: 2026-12-23</p>
+  <p class="lead">比較トップと5つの LP の起動と検証を、コピーボタンで確認するためのページです。コマンドはリポジトリ直下で実行します。最終更新: 2026-12-23</p>
 
   <section id="setup">
     <h2>1. セットアップと起動</h2>
-    <p class="note">必要なもの: Node.js 22 以降と Chrome。依存パッケージのインストールは不要です。</p>
+    <p class="note">必要なもの: Node.js 22 以降と Chrome。依存パッケージのインストールは不要です（3 の LP の検証だけ、Playwright を使います）。</p>
 
     <div class="cmd">
       <div class="cmd-title">GitHub Pages と同じサブパスで配信（止めるときは Ctrl+C）</div>
@@ -63,7 +63,7 @@
         <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
       </div>
     </div>
-    <p class="note">サーバーと Chrome は自動で起動し、終わると止まります。390px と 1280px の両方で、コンソールエラー、横スクロール、5つのリンクを調べ、最後に「問題なし」と出れば合格です。</p>
+    <p class="note">サーバーと Chrome は自動で起動し、終わると止まります。390px と 1280px の両方で、コンソールエラー、横スクロール、5つのリンク、全画像の表示、リンク先を調べ、最後に「問題なし」と出れば合格です。</p>
 
     <div class="cmd">
       <div class="cmd-title">スクリーンショットも保存する</div>
@@ -74,8 +74,55 @@
     </div>
   </section>
 
+  <section id="lp">
+    <h2>3. 5つの LP の検証</h2>
+    <p class="note">Playwright をリポジトリの外（<code>/tmp/kairo-pw</code>）に入れて使います。上から順に、1つずつ実行します。</p>
+
+    <div class="cmd">
+      <div class="cmd-title">Playwright と WebKit を入れる（初回だけ）</div>
+      <div class="cmd-box">
+        <pre><code>(mkdir -p /tmp/kairo-pw &amp;&amp; cd /tmp/kairo-pw &amp;&amp; npm init -y &amp;&amp; npm install playwright &amp;&amp; PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers npx playwright install webkit)</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">場所を指定する（ターミナルを開くたびに）</div>
+      <div class="cmd-box">
+        <pre><code>export PLAYWRIGHT=file:///tmp/kairo-pw/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">Chrome で検証（約1分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/lp.mjs chrome</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">WebKit で検証（約1分）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/lp.mjs webkit</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
+      <div class="cmd-title">スクリーンショットを撮り直す（約15秒）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/verify/shots.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <p class="note">結果は <code>benchmark/results/</code> と <code>benchmark/screenshots/</code> に上書きされます。読み方と評価は <a href="../benchmark/report.html">検証レポート</a>にあります。</p>
+  </section>
+
   <section id="commands">
-    <h2>3. 代表コマンド</h2>
+    <h2>4. 代表コマンド</h2>
 
     <div class="cmd">
       <div class="cmd-title">配信の応答を確認（1 のサーバーを起動してから）</div>
@@ -94,6 +141,14 @@
     </div>
 
     <div class="cmd">
+      <div class="cmd-title">検証レポートの HTML 版を作り直す（REPORT.md を変えたとき）</div>
+      <div class="cmd-box">
+        <pre><code>node benchmark/build-report.mjs</code></pre>
+        <button type="button" class="copy-btn">コピー</button><span class="feedback" aria-live="polite">コピーしました</span>
+      </div>
+    </div>
+
+    <div class="cmd">
       <div class="cmd-title">この worktree のトークン使用量を集計</div>
       <div class="cmd-box">
         <pre><code>python3 benchmark/usage.py "$PWD"</code></pre>
@@ -103,7 +158,7 @@
   </section>
 
   <section id="public">
-    <h2>4. 公開後の確認</h2>
+    <h2>5. 公開後の確認</h2>
     <p class="note">main に取り込まれ、配信が終わってから行います。</p>
 
     <div class="cmd">

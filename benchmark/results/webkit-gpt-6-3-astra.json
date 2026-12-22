@@ -1,0 +1,487 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "dir": "gpt-6-3-astra",
+ "source": {
+  "files": 5,
+  "lines": 812,
+  "bytes": 48223,
+  "byType": {
+   "js": 282,
+   "svg": 3,
+   "html": 203,
+   "css": 324
+  },
+  "absolute": [],
+  "urls": []
+ },
+ "desktop": {
+  "meta": {
+   "title": "Kairo（カイロ）｜設計と実装を、ひとつの流れに。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "SVG",
+   "moves": true
+  },
+  "heroInteraction": true,
+  "overflowAtLoad": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 1280,
+   "bodyScrollWidth": 1280,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": false,
+   "linksVisible": true
+  },
+  "theme": {
+   "osLight": {
+    "attr": "(なし)",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 16, 27)"
+   },
+   "stored": {
+    "gpt-6-3-astra-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 16, 27)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(255, 255, 255)"
+   }
+  },
+  "sections": {
+   "h1": "設計と実装を、\nひとつの流れに。",
+   "cta": [
+    "ウェイトリストに登録",
+    "デモを見る"
+   ],
+   "logos": 5,
+   "metrics": [
+    "1,200+ 導入チーム数",
+    "48% レビュー待ち時間削減",
+    "2.4倍 リリース頻度"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 3,
+   "items": [
+    {
+     "tab": "01 リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "招待リンクの有効期限を変更",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "02 自律型ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "エージェントが変更を実装",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    },
+    {
+     "tab": "03 AI コードレビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "レビュー結果を提案",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "招待リンクの有効期限を変更 → エージェントが変更を実装 → レビュー結果を提案",
+  "pricing": {
+   "month": "Free 個人開発や小さな検証に ¥0 / 月 3人まで無料 無料で先行登録 1 プロジェクト 月 50 回の自律実行 リアルタイム設計 Pro おすすめ 継続的に開発するチームに ¥3,000 / 人・月 月ごとのお支払い（割引なし） Pro に先行登録 プロジェクト数無制限 月 1,000 回の自律実行 / 人 AI コードレビュー Enterprise 高度な管理が必要な組織に 個別見積もり 規模や要件に応じてご提案 相談を希望する Pro のすべての機能 シングルサインオン・監査ログ 専任の導入サポート",
+   "year": {
+    "text": "Free 個人開発や小さな検証に ¥0 / 年 3人まで無料 無料で先行登録 1 プロジェクト 月 50 回の自律実行 リアルタイム設計 Pro おすすめ 継続的に開発するチームに ¥28,800 / 人・年 月額換算 ¥2,400（20% OFF） Pro に先行登録 プロジェクト数無制限 月 1,000 回の自律実行 / 人 AI コードレビュー Enterprise 高度な管理が必要な組織に 個別見積もり 規模や要件に応じてご提案 相談を希望する Pro のすべての機能 シングルサインオン・監査ログ 専任の導入サポート",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 5,
+   "items": [
+    [
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     59,
+     0
+    ],
+    [
+     0,
+     59,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式を確認してください。",
+    "taro@": "メールアドレスの形式を確認してください。",
+    "@example.com": "メールアドレスの形式を確認してください。",
+    "taro yamada@example.com": "メールアドレスの形式を確認してください。",
+    "taro@example": "メールアドレスの形式を確認してください。"
+   },
+   "dialogOverflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "mail",
+   "doneMs": 16,
+   "done": "ご登録ありがとうございます。 閉じる",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "gpt-6-3-astra-theme"
+  ],
+  "otherWidths": {
+   "320": {
+    "over": 0,
+    "spill": []
+   },
+   "360": {
+    "over": 0,
+    "spill": []
+   },
+   "768": {
+    "over": 0,
+    "spill": []
+   },
+   "1024": {
+    "over": 0,
+    "spill": []
+   },
+   "1440": {
+    "over": 0,
+    "spill": []
+   },
+   "1920": {
+    "over": 0,
+    "spill": []
+   }
+  },
+  "width": 1280,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "gpt-6-3-astra/index.html",
+   "gpt-6-3-astra/style.css",
+   "gpt-6-3-astra/visual.js",
+   "gpt-6-3-astra/app.js"
+  ]
+ },
+ "phone": {
+  "meta": {
+   "title": "Kairo（カイロ）｜設計と実装を、ひとつの流れに。",
+   "lang": "ja",
+   "viewport": "width=device-width, initial-scale=1"
+  },
+  "visual": {
+   "type": "SVG",
+   "moves": true
+  },
+  "heroInteraction": true,
+  "overflowAtLoad": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "overflowAfterScroll": {
+   "scrollWidth": 390,
+   "bodyScrollWidth": 390,
+   "spill": []
+  },
+  "faded": [],
+  "menu": {
+   "burgerVisible": true,
+   "before": false,
+   "opened": true,
+   "expanded": "true",
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "closedByButton": true,
+   "closedByEscape": true,
+   "closedByLink": true,
+   "pricingTop": 64
+  },
+  "theme": {
+   "osLight": {
+    "attr": "(なし)",
+    "bg": "rgb(255, 255, 255)"
+   },
+   "storedBefore": {},
+   "toggled": {
+    "attr": "dark",
+    "bg": "rgb(11, 16, 27)"
+   },
+   "stored": {
+    "gpt-6-3-astra-theme": "dark"
+   },
+   "reloaded": {
+    "attr": "dark",
+    "bg": "rgb(11, 16, 27)"
+   },
+   "back": {
+    "attr": "light",
+    "bg": "rgb(255, 255, 255)"
+   }
+  },
+  "sections": {
+   "h1": "設計と実装を、\nひとつの流れに。",
+   "cta": [
+    "ウェイトリストに登録",
+    "デモを見る"
+   ],
+   "logos": 5,
+   "metrics": [
+    "1,200+ 導入チーム数",
+    "48% レビュー待ち時間削減",
+    "2.4倍 リリース頻度"
+   ],
+   "cases": 3,
+   "footer": true
+  },
+  "cta": {
+   "formInView": true
+  },
+  "tabs": {
+   "count": 3,
+   "items": [
+    {
+     "tab": "01 リアルタイム設計",
+     "selected": "true",
+     "panels": 1,
+     "heading": "招待リンクの有効期限を変更",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "02 自律型ワークフロー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "エージェントが変更を実装",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    },
+    {
+     "tab": "03 AI コードレビュー",
+     "selected": "true",
+     "panels": 1,
+     "heading": "レビュー結果を提案",
+     "controls": [],
+     "overflow": {
+      "scrollWidth": 390,
+      "bodyScrollWidth": 390,
+      "spill": []
+     }
+    }
+   ],
+   "arrowKey": true
+  },
+  "demoRun": "招待リンクの有効期限を変更 → エージェントが変更を実装 → レビュー結果を提案",
+  "pricing": {
+   "month": "Free 個人開発や小さな検証に ¥0 / 月 3人まで無料 無料で先行登録 1 プロジェクト 月 50 回の自律実行 リアルタイム設計 Pro おすすめ 継続的に開発するチームに ¥3,000 / 人・月 月ごとのお支払い（割引なし） Pro に先行登録 プロジェクト数無制限 月 1,000 回の自律実行 / 人 AI コードレビュー Enterprise 高度な管理が必要な組織に 個別見積もり 規模や要件に応じてご提案 相談を希望する Pro のすべての機能 シングルサインオン・監査ログ 専任の導入サポート",
+   "year": {
+    "text": "Free 個人開発や小さな検証に ¥0 / 年 3人まで無料 無料で先行登録 1 プロジェクト 月 50 回の自律実行 リアルタイム設計 Pro おすすめ 継続的に開発するチームに ¥28,800 / 人・年 月額換算 ¥2,400（20% OFF） Pro に先行登録 プロジェクト数無制限 月 1,000 回の自律実行 / 人 AI コードレビュー Enterprise 高度な管理が必要な組織に 個別見積もり 規模や要件に応じてご提案 相談を希望する Pro のすべての機能 シングルサインオン・監査ログ 専任の導入サポート",
+    "settledMs": 0
+   },
+   "back": true
+  },
+  "faq": {
+   "count": 5,
+   "items": [
+    [
+     0,
+     88,
+     0
+    ],
+    [
+     0,
+     88,
+     0
+    ],
+    [
+     0,
+     117,
+     0
+    ],
+    [
+     0,
+     88,
+     0
+    ],
+    [
+     0,
+     88,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  "form": {
+   "invalid": {
+    "abc": "メールアドレスの形式を確認してください。",
+    "taro@": "メールアドレスの形式を確認してください。",
+    "@example.com": "メールアドレスの形式を確認してください。",
+    "taro yamada@example.com": "メールアドレスの形式を確認してください。",
+    "taro@example": "メールアドレスの形式を確認してください。"
+   },
+   "dialogOverflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "emptyErrors": [
+    "メールアドレスを入力してください。"
+   ],
+   "emptyBlocked": true,
+   "focusAfterEmpty": "mail",
+   "doneMs": 7,
+   "done": "ご登録ありがとうございます。 閉じる",
+   "formHidden": true,
+   "requestsOnSubmit": 0,
+   "storageUnchanged": true,
+   "overflow": {
+    "scrollWidth": 390,
+    "bodyScrollWidth": 390,
+    "spill": []
+   },
+   "doneVisiblePercent": 100,
+   "reopened": true
+  },
+  "storageKeys": [
+   "gpt-6-3-astra-theme"
+  ],
+  "targets": {
+   "count": 37,
+   "under44": [
+    {
+     "name": "Kairo ホーム",
+     "w": 96,
+     "h": 32
+    },
+    {
+     "name": "Kairo",
+     "w": 98,
+     "h": 32
+    },
+    {
+     "name": "機能",
+     "w": 26,
+     "h": 42
+    },
+    {
+     "name": "導入事例",
+     "w": 52,
+     "h": 42
+    },
+    {
+     "name": "料金",
+     "w": 26,
+     "h": 42
+    },
+    {
+     "name": "よくある質問",
+     "w": 78,
+     "h": 42
+    }
+   ],
+   "under24": 0
+  },
+  "width": 390,
+  "errors": [],
+  "warnings": [],
+  "external": [],
+  "files": [
+   "gpt-6-3-astra/index.html",
+   "gpt-6-3-astra/style.css",
+   "gpt-6-3-astra/visual.js",
+   "gpt-6-3-astra/app.js"
+  ]
+ },
+ "preferences": {
+  "osDark": {
+   "attr": "(なし)",
+   "bg": "rgb(255, 255, 255)"
+  },
+  "still": true,
+  "hoverChangesVisual": false,
+  "faded": [],
+  "errors": []
+ }
+}

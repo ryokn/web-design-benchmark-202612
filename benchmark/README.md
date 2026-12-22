@@ -97,7 +97,34 @@ git checkout "$BRANCH" -- "$DIR"
 
 LP の不具合は統合時に直しません。そのまま検証で記録します。
 
-## 4. 比較トップの検証
+## 4. LP の検証とレポート
+
+Chrome、Node.js 22 以降、Playwright が必要です。リポジトリに依存を増やさないため、Playwright はリポジトリの外に入れます。
+
+```sh
+(mkdir -p /tmp/kairo-pw && cd /tmp/kairo-pw && npm init -y && npm install playwright && PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers npx playwright install webkit)
+export PLAYWRIGHT=file:///tmp/kairo-pw/node_modules/playwright/index.mjs PLAYWRIGHT_BROWSERS_PATH=/tmp/kairo-pw/browsers
+```
+
+順番に実行します。同時に動かすと、負荷で時間切れになります。
+
+```sh
+node benchmark/verify/lp.mjs chrome    # 操作の検証（約1分）。結果は benchmark/results/
+node benchmark/verify/lp.mjs webkit    # 同じ検証を WebKit で
+node benchmark/verify/shots.mjs        # スクリーンショット。benchmark/screenshots/ を上書きする
+```
+
+- 5つの LP は作りが違うため、操作する要素は `benchmark/verify/models.mjs` にまとめています。
+- 「見つからない」「動かない」と出たら、画面とコードを見てから記録します。スクリプト側の原因なら直し、5つとも実行し直します。
+- WebKit では座標指定のクリックが当たらない環境があったため、要素に直接クリックを送っています。
+
+結果は `benchmark/REPORT.md` に書きます。GitHub Pages では Markdown が整形されないため、書き換えたら HTML 版も作り直します。
+
+```sh
+node benchmark/build-report.mjs
+```
+
+## 5. 比較トップの検証
 
 Chrome と Node.js 22 以降が必要です。Chrome の場所が違う場合は環境変数 `CHROME` で指定します。
 
@@ -105,9 +132,9 @@ Chrome と Node.js 22 以降が必要です。Chrome の場所が違う場合は
 node benchmark/verify/top.mjs
 ```
 
-GitHub Pages と同じサブパスで配信し、390px と 1280px の両方で、コンソールエラー、横スクロール、5つのリンクを調べます。問題があれば終了コード 1 で終わります。
+GitHub Pages と同じサブパスで配信し、390px と 1280px の両方で、コンソールエラー、横スクロール、5つのリンク、全画像の表示、すべてのリンク先を調べます。問題があれば終了コード 1 で終わります。
 
-## 5. 公開
+## 6. 公開
 
 main に push すると `.github/workflows/deploy-pages.yml` が GitHub Pages に配信します。配信が終わったら、公開 URL も検証します。
 
